@@ -1,0 +1,3859 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=26mm,left=26mm,right=26mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{242424}
+\definecolor{body}{HTML}{000000}
+\usepackage{etoolbox}
+\widowpenalty=9000\clubpenalty=9000
+\definecolor{quiet}{HTML}{494949}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Rational primes of prescribed order in varying number fields},pdfauthor={Mack Grenfell},pdfsubject={Multiplicative orders and rational primes},bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\patchcmd{\section}{\bfseries}{\bfseries\color{ink}}{}{}
+\patchcmd{\subsection}{\bfseries}{\bfseries\color{ink}}{}{}
+\pagestyle{fancy}
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfoomitdate=1
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Rational primes of prescribed order}
+\fancyhead[R]{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.035}
+\raggedbottom
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fw}{\mathfrak w}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fl}{\mathfrak l}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\logstar}{\log^*}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sset}[1]{\left\{#1\right\}}
+\newcommand{\smin}{\mathop{\rm min}}
+\newcommand{\bigo}{O}
+\newcommand{\axis}[1]{\medskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+\color{body}
+\thispagestyle{plain}
+\begingroup
+\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Rational primes of prescribed order\\
+in varying number fields\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize\color{quiet}16 December 2026}\par}
+\endgroup
+\vspace{10pt}
+
+\noindent\begingroup\small\textbf{Abstract.}
+Let $\alpha$ be a nonzero algebraic number of infinite order, and let
+$m$ be the least degree of a positive power of $\alpha$. At each prime
+ideal where $\alpha$ has residue order $n$, weight its log norm by
+its multiplicity in $\alpha^n-1$. For every $\eps>0$, outside a common
+set of $O_\eps(N^{1/(56e^2\log 2)+\eps})$ orders in $[N,2N]$,
+asymptotically all this weight lies over rational primes exceeding
+\[
+ n\exp\!\left((1+o(1))\frac{z}{14e^2\log z}\right),
+ \qquad z=\frac{\log n}{m}.
+\]
+This holds unconditionally and uniformly for all bases of degree at most
+$(\log n)^{0.18}$, including those with an inverse conjugate up to torsion.
+We obtain the full fourth coefficient in the exponent. For odd $m$
+there are no exceptions. A smaller cutoff holds at every large order
+in bounded degree. For one fixed generator and any positive $G(n)\to\infty$,
+a single set of density one gives $n^{3/2}/G(n)$ for all nonzero
+integer powers and their torsion twists. Separate pointwise results
+assume a least-nonresidue bound or a quantitative number-field $abc$
+inequality.\par\endgroup
+
+\section{The order and the rational prime}\label{sec:statement}
+
+Let $\alpha\in\overline{\Q}^{\,\times}$ have infinite multiplicative
+order. Write $K=\Q(\alpha)$, $d=[K:\Q]$ and $H=h(\alpha)$ for its
+absolute logarithmic Weil height. Given $n\ge2$, let $\PP_n$ consist
+of the prime ideals $\fp$ of $K$ at which $\alpha$ is a unit of
+residue order exactly $n$. Write
+\[
+  p\Z=\fp\cap\Z,\qquad a_\fp=v_\fp(\alpha^n-1),\qquad
+  W_n(\mathcal B)=\frac1d\sum_{\fp\in\mathcal B}a_\fp\log\N\fp
+           \quad(\mathcal B\subseteq\PP_n).
+\]
+Valuations are integral ideal exponents. We use conditions on $\fp$
+as arguments of $W_n$. For instance, at an inert prime of a quadratic field the norm
+is $p^2$, but the cutoff applies to $p$. The difficulty is that $n$
+divides $p^2-1$ and even a single prime can carry large multiplicity.
+The inversion action below produces the progression $p\equiv-1$
+modulo a divisor of $n$. We count the orders for which many such
+primes can occur together.
+
+\subsection{Two scales in bounded degree}
+
+Write $\omega(a)$ for the number of distinct prime factors of $a$
+and $\tau_0(a)$ for its number of positive divisors.
+Logarithms are natural except that $\log_2$ has base two.
+For a real variable $x$ tending to infinity
+and a positive integer $b$, write
+\[
+  s=\log x,\quad Y=\log s,\quad R=\sqrt{s/Y},\quad
+  z_b=s/b,\quad V_b=\log z_b.
+\]
+With $\lambda=1/(7e^2)$, $A_0=1-\log\lambda$ and
+$r_b=\lambda/(2b)$, we use the cutoffs
+\begin{align}
+ B_b(x;c)&=x\exp\!\left(c\,\frac{R}{b}\log(bY)\right),\label{eq:B}\\
+ X_b(x;\rho)&=x\exp\!\left(\frac{\lambda z_b}{2V_b}
+       \left(1+\frac{A_0+r_b}{V_b}+\frac{\rho}{V_b^2}\right)\right).
+       \label{eq:X}
+\end{align}
+At $\rho=0$ the second is exactly \cite[(1.3), p.~3]{PM}.
+The third coefficient is
+\[
+                C_b=A_0^2+2+r_b(2A_0+r_b-1).
+\]
+Set $K_0'=A_0^3+6A_0+7/2$ and define the fourth coefficient and cutoff by
+\begin{align}
+ K_b&=K_0'+r_b(3A_0^2-3A_0+4)
+              +r_b^2(3A_0-5/2)+r_b^3,\notag\\
+ \mathcal X_b(x;\delta)&=X_b\big(x;C_b+(K_b-\delta)/V_b\big)
+                  \qquad(\delta\ge0).\label{eq:fourcut}
+\end{align}
+Write $\mathcal X_b(x)=\mathcal X_b(x;0)$. A fifth term in the local
+estimate allows us to retain $K_b$ in full. Put
+$m=\min_{j\ge1}[\Q(\alpha^j):\Q]$, so $m\mid d$.
+The main exceptional-set estimate is Theorem~\ref{thm:thin}.
+Theorem~\ref{thm:growing} extends it to growing degrees.
+
+\begin{theorem}[Every order]\label{thm:all}
+There are absolute $c,\eta_0>0$ such that, uniformly over
+$1\le d\le\eta_0 R/Y$ with $x=n$,
+\begin{equation}\label{eq:all}
+ W_n(p\le B_d(n;c))=o(\ph(n)H),\qquad
+ W_n(\PP_n)=(1+o(1))\ph(n)H .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[A common exceptional set]\label{thm:thin}
+Fix an integer $D\ge1$ and
+$\eta>1/(56e^2\log 2)=0.00348656\ldots$.
+For every sufficiently large $N$ there is a set
+$\mathcal E_N\subseteq[N,2N]\cap\Z$ of size $O_{D,\eta}(N^\eta)$
+such that, uniformly for $n$ outside that set in the interval and
+for every $\alpha$ of degree $d\le D$,
+\begin{equation}\label{eq:thin}
+              W_n(p\le \mathcal X_m(n))=o(\ph(n)H).
+\end{equation}
+For a specified even $m$ one may take any $\eta>1/(28me^2\log 2)$.
+For odd $m$ there are no exceptions.
+\end{theorem}
+
+\begin{theorem}[Individual multiplicities]\label{thm:individual}
+For fixed $D$ as above, uniformly for $d\le D$ and
+\emph{every} sufficiently large $n$, at each $\fp\in\PP_n$
+above $p\le \mathcal X_m(n)$ one has
+\begin{equation}\label{eq:individual}
+                      a_\fp\le nH(\log n)^{-3+o(1)} .
+\end{equation}
+Thus a fixed positive fraction of $\ph(n)H$ below this cutoff
+requires at least $(\log n)^{2-o(1)}$ distinct rational primes there.
+\end{theorem}
+
+\subsection{Arbitrary abelian extensions and radicals}
+
+Let $M=\Q(\alpha^j)$ for a power of least degree. This field is
+unique, since taking a common multiple of two exponents produces
+a subfield of both, still of degree at least $m$. It is contained
+in every power field. Define
+\begin{equation}\label{eq:reduced}
+  k_\alpha=[M^{\rm ab}(\alpha):M^{\rm ab}],\qquad
+  g=\gcd(n,k_\alpha),\qquad v=n/g,
+\end{equation}
+where $M^{\rm ab}$ is the maximal abelian extension of $M$ in
+$\overline{\Q}$. We will see that $k_\alpha\mid d/m$.
+In particular $v=n$ when $K/M$ is abelian, or when
+$n$ is coprime to $d/m$. The former includes all twists
+$\alpha=\xi\beta$ by any root of unity $\xi$ when every positive
+power of $\beta$ generates $\Q(\beta)$.
+
+\begin{theorem}[No bound on the ambient degree]\label{thm:lift}
+Use $x=v$ in the parameters above and let $v\to\infty$.
+There is no bound on $d$ in the following statements.
+\begin{enumerate}
+\item For $m\le\eta_0 R/Y$, with absolute $c,\eta_0>0$ sufficiently
+small, $W_n(p\le B_m(v;c))=o(\ph(n)H)$ at every such $v$.
+\item For $m\le D$, the conclusion $W_n(p\le \mathcal X_m(v))
+=o(\ph(n)H)$ holds with the common exceptional set and exponents
+of Theorem~\ref{thm:thin}, now counted in $v\in[N,2N]$.
+For each single rational prime $p$ below this cutoff, even at the
+exceptional $v$, one has $W_n(\{\fp\in\PP_n:\fp\mid p\})\le
+\ph(n)H(\log v)^{-2+o(1)}$.
+\end{enumerate}
+In either small-mass assertion, if all prime divisors of $n$ are
+at most the indicated cutoff, then the weight above it is
+$(1+o(1))\ph(n)H$. This condition holds in particular for $g\le v$.
+All error terms are uniform in the stated ranges.
+\end{theorem}
+
+\begin{corollary}[Cutoffs in the original order]\label{cor:original}
+With $x=n$ in the parameters, the following estimates hold without
+a bound on $d$.
+\begin{enumerate}
+\item For sufficiently small absolute $c,\eta_0>0$, if
+$m\le\eta_0 R/Y$ and $\log g\le c(R/m)\log(mY)$, then
+$W_n(p>B_m(n;c))=(1+o(1))\ph(n)H$ at every sufficiently large order.
+\item Fix $D$, $\delta>0$, $\mathcal L\ge0$ and $m\le D$. If
+$\log g\le \mathcal L\lambda z_m/(2V_m^3)$, then
+\[
+ W_n(p>X_m(n;C_m-\mathcal L-\delta))=(1+o(1))\ph(n)H
+\]
+outside a common exceptional set in $n$ with the exponents of
+Theorem~\ref{thm:thin}. If instead $\log g\le\mathcal L\lambda z_m/(2V_m^4)$, one can
+use $\mathcal X_m(n;\mathcal L+\delta)$ in the same conclusion.
+For example, the third coefficient in the displayed estimate
+is positive even for $\mathcal L=20$ and $\delta=1$.
+\end{enumerate}
+In either part one may replace $g$ in the hypothesis by $d/m$.
+\end{corollary}
+
+The qualification on the primes dividing $n$ has a simple explanation.
+Take an odd prime $v$, let $b$ be the product of the distinct prime
+divisors of $2^v-1$, and set $n=bv$ and $\alpha=2^{1/b}>0$.
+Then $M=\Q$ and $k_\alpha=b$. Indeed $X^b-2$ is Eisenstein.
+Any smaller positive exponent $j<b$ with $\alpha^j\in\Q^{\rm ab}$
+would put $2^{1/f}$, where $f=b/\gcd(b,j)>1$,
+in a real abelian extension of $\Q$ by B\'ezout's identity.
+Its odd-degree Eisenstein polynomial has nonreal roots, which is
+impossible in such an extension. The description of $k_\alpha$
+in Lemma~\ref{lem:radical} below proves the claim.
+At a putative primitive ideal above $p$, the order of
+$\alpha^b=2$ would be $v$, so $p\mid b$ and $p\mid n$,
+a contradiction. In this example the reduced order tends to infinity
+and there are no primitive ideals.
+
+\begin{theorem}[A sufficient condition on the order]\label{thm:divisor}
+Fix $D$ as in Theorem~\ref{thm:thin} and
+$2\le \nu<(9+\sqrt{33})/6$. There is an absolute $\kappa_0>0$.
+For integer $x$ let $P(x)$ be the product of the full prime powers
+in $x$ at $2$ and at odd primes $q$ satisfying at least one of
+\begin{equation}\label{eq:test}
+   q\equiv3\pmod4,\quad q\le(\log x)^\nu
+   \qquad\text{or}\qquad
+   2^{v_2(q-1)}\log q\le\kappa_0\log\log x .
+\end{equation}
+Set $T_D=\lcm(1,\ldots,2D^4)$.
+Unconditionally, \eqref{eq:thin} holds at every sufficiently
+large $n$ for which $P(n)\nmid 2T_D$.
+For arbitrary ambient degree and $m\le D$ the second assertion
+of Theorem~\ref{thm:lift} holds without discarding any orders
+along which $P(v)\to\infty$.
+\end{theorem}
+
+For example, at bounded degree, any prime divisor
+$2D^4<q\le(\log n)^{12/5}$ congruent to $3$ modulo $4$
+forces the large cutoff at that order. This test requires no
+knowledge of the field or its discriminant.
+
+
+\subsection{When the least power field has small discriminant}
+
+There is a range in which the subscript of $X$ can be reduced all
+the way to one, at \emph{every} order. For a number field $M$ write
+$\Delta_M$ for its discriminant. Put $c_M=1$ if $M$ is at the top
+of a tower from $\Q$ with each step Galois, and $c_M=m!$ otherwise.
+
+\begin{theorem}[The degree-one cutoff]\label{thm:field}
+Fix $0<\epsilon<1$ and $A>0$. Take $x=v$ as in
+Theorem~\ref{thm:lift}. Suppose that
+\begin{equation}\label{eq:control}
+ (m+c_M)\log(2|\Delta_M|)\le Y^{1-\epsilon},
+ \qquad
+ |\Delta_E|\le Y^A
+ \quad\text{for every quadratic subfield }E\subseteq M.
+\end{equation}
+Uniformly as $v\to\infty$, without a bound on $d$,
+\[
+               W_n(p\le \mathcal X_1(v))=o(\ph(n)H).
+\]
+If every prime divisor of $n$ is at most this cutoff, the
+complementary weight is $(1+o(1))\ph(n)H$.
+\end{theorem}
+
+This includes any fixed least power field and arbitrary torsion
+twists of a generator whose powers all generate that field.
+In odd degree the quadratic condition is vacuous. The proof
+uses Siegel's theorem and does not give an effective threshold.
+It adapts the exact-height construction of
+\cite[Lemma 5.3, pp.~21--22]{PM} to varying fields.
+The varying-discriminant estimate in \cite[Corollary 7.5, p.~30]{PM}
+gives any fixed leading coefficient below $\lambda/2$ for fixed
+ambient degree and $\log|\Delta_M|=o(Y)$.
+
+A different case allows $|\Delta_M|$ to be arbitrarily large.
+If $M$ has odd degree $b$ over any fixed subfield, then $X_b$
+with third coefficient $C_b-\delta$ works at every reduced order
+for $b\le c_\delta s/(Y\log Y)^2$. See
+Proposition~\ref{prop:relative}.
+
+\subsection{The least-nonresidue input}
+
+Write $b(p)$ for the least positive quadratic nonresidue modulo
+an odd prime $p$. The preceding theorems use classical estimates.
+The pointwise result at the larger cutoff below has an extra hypothesis.
+
+\begin{theorem}[Conditional pointwise estimate]\label{thm:conditional}
+Suppose for a fixed $\nu\ge2$ that
+\begin{equation}\label{eq:nr}
+             b(p)\le(\log p)^{\nu+o(1)}\qquad (p\to\infty).
+\end{equation}
+If $\nu<(9+\sqrt{33})/6$, the exceptional sets in
+Theorem~\ref{thm:thin}, part 2 of Theorem~\ref{thm:lift} and
+part 2 of Corollary~\ref{cor:original} can be empty, under the other
+hypotheses of those statements.
+For any $\nu\ge2$ these conclusions hold at every large order
+on replacing each large cutoff by
+$x\exp(c_1\lambda\log x/(m\log\log x))$ for any
+\[
+          0<c_1<\min\left\{\frac12,
+                    \frac{2(2\nu-1)}{\nu(3\nu-1)}\right\}.
+\]
+\end{theorem}
+
+Dirichlet GRH gives \eqref{eq:nr} with $\nu=2$
+\cite{Ankeny,LLS}. More precisely, \cite[Corollary 1.1]{LLS}
+gives $b(p)<(\log p)^2$ for primes $p\ge5$ under GRH.
+Two recent sources report sufficient results. The zero statement for
+Dedekind zeta functions in \cite[Theorem 1.1]{ERH} suffices by
+factorization in cyclotomic fields. Alternatively, specialize the
+regularized Artin statement recorded in \cite{Artin} to the
+one-dimensional characters of $\Gal(\Q(\zeta_p)/\Q)$.
+A nontrivial character has no invariants, including under inertia
+at $p$, so its local factor there is one and its remaining Euler
+product is the primitive Dirichlet $L$-function. The trivial
+representation gives $(s-1)\zeta(s)$. Uniqueness of continuation
+identifies the functions in the strip. The sieves below are independent of these
+reports. Neither external proof was replayed here. We use \eqref{eq:nr} only where explicitly indicated.
+
+\subsection{Growing degrees at the larger cutoff}
+
+The preceding results also give a uniform range without any
+discriminant restriction on the least power field. Set
+\[
+       \nu_*=\frac{9+\sqrt{33}}6,\qquad
+       \sigma_*=1-\frac2{\nu_*}=\frac{\sqrt{33}-5}4
+                      =0.18614\ldots .
+\]
+
+\begin{theorem}[A growing least power degree]\label{thm:growing}
+Fix $0<\sigma<\sigma_*$ and
+$\eta>1/(56e^2\log2)$. In the large-cutoff conclusions of
+Theorem~\ref{thm:lift} and Corollary~\ref{cor:original}
+one may replace $m\le D$ by $m\le(\log x)^\sigma$, with $x=v$
+and $x=n$ respectively, retaining $\delta>0$ in the corollary.
+Also, \eqref{eq:thin} holds uniformly for $d\le(\log n)^\sigma$
+outside a common exceptional set in $n$. The single-prime bound in
+Theorem~\ref{thm:lift} then becomes
+\[
+    W_n(\{\fp\in\PP_n:\fp\mid p\})
+          \le\ph(n)H\,m^9(\log v)^{-2+o(1)} .
+\]
+The common exceptional set has size $O_{\sigma,\eta}(N^\eta)$
+for all these $m$ together, with dependence also on the fixed $\mathcal L,\delta$
+in Corollary~\ref{cor:original}. There are no exceptions for odd $m$.
+For any specified $m$ the number needed in $[N,2N]$ is at most
+\begin{equation}\label{eq:varcount}
+     N^{\left(\lambda/(2\log 2)+o(1)\right)
+                \frac{\log\log N}{m\log((\log N)/m)}} ,
+\end{equation}
+uniformly in the range. For fixed even $m$ the sharper exponent of
+Theorem~\ref{thm:thin} still applies.
+Under \eqref{eq:nr} with $\nu<(1-\sigma)\nu_*$ all the exceptional
+sets here can be empty.
+\end{theorem}
+
+The degree range in \cite[Theorem A.1]{PM}
+is wider for norms and for the case excluding inverse conjugacy.
+Here the rational-prime assertion includes the inversion case.
+
+\subsection{One set of orders for a whole family}
+
+The scale $n^{3/2}/G(n)$ calls for a different quantifier.
+Fix a nontorsion $\beta\in\overline{\Q}^{\,\times}$ and let
+\[
+  \mathcal D_\beta=
+   \{\alpha:\alpha^i=\beta^j\ \text{for some }i\ge1,\ 
+                                      j\in\Z\setminus\{0\}\}.
+\]
+This family includes all rational powers and all their torsion
+twists. Its members share the same least power field $M$, since
+they have a common power up to inversion and taking further powers
+does not change the least power field. For $v\ge2$ let
+\[
+  A_v(X)=\sup_{\substack{\alpha\in\mathcal D_\beta,\ n\ge2\\
+                   n/\gcd(n,k_\alpha)=v}}
+          \frac{W_n(p\le X)}{\ph(n)h(\alpha)} .
+\]
+The supremum is taken separately at each order.
+
+\begin{theorem}[Simultaneous powers and twists]\label{thm:mean}
+Uniformly in $\beta$ of least power degree $m$, for real $2\le N\le X$,
+\begin{equation}\label{eq:meanfamily}
+  \sum_{N\le v\le2N} A_v(X)\ll_m X^{2/3},\qquad
+  \sum_{N\le v\le2N} A_v(X)^2\ll_{m,\rho}
+                  N(X/N^{3/2})^\rho \quad(0<\rho<1).
+\end{equation}
+In particular, for each $\beta$ and each positive function
+$G(v)\to\infty$ there is a set of reduced orders of natural
+density one on which
+\[
+ W_n(p>v^{3/2}/G(v))=(1+o(1))\ph(n)h(\alpha)
+\]
+simultaneously for all $\alpha\in\mathcal D_\beta$ and $n$
+giving that $v$ with $n/v\le v$.
+For the subfamily $\alpha=\xi\beta^j$ with $\xi$ torsion and
+$j$ any nonzero integer, the same density-one conclusion holds
+in the original order $n$, with cutoff $n^{3/2}/G(n)$.
+\end{theorem}
+
+For instance one can choose a different integer $j\ge1$
+at every order $n$ and apply the last conclusion simultaneously
+to all the bases $3^j$. For $0<\theta<1/2$ and $0<\eta\le1$
+the second moment also gives at most
+$O_{m,\epsilon}(\eta^{-2}N^{1-\theta+\epsilon})$ reduced orders
+$v\in[N,2N]$ at which $A_v(v^{3/2-\theta})>\eta$.
+The starting estimate \cite[Theorem 1.4, p.~4]{PM} sums the
+primitive weight for a single base. Corollary 9.6 there (pp.~43--44) gives a density-one set
+after that base is fixed. We estimate the maximum
+over multiples of an order and then sum over the losses under twists.
+
+\begin{corollary}[All roots at the original order]\label{cor:allroots}
+Fix $\beta$, $\epsilon>0$, and any two positive functions
+$G(n),H_0(n)\to\infty$. There is a set of original orders $n$
+of natural density one on which, simultaneously for every
+$\alpha\in\mathcal D_\beta$ with $v=n/g\ge H_0(n)$,
+\[
+ W_n\left(p>\frac{v^{3/2}}{G(n)(1+\log g)^{1+\epsilon}}\right)
+                     =(1+o(1))\ph(n)h(\alpha).
+\]
+There is no restriction on the prime divisors of $n$.
+\end{corollary}
+
+For example one can test every radical of $2$ at every retained
+order $n$, provided its reduced order is at least $\log n$.
+It matters that $H_0$ is chosen before the set. For each odd
+prime $v$ let $b$ be as in the example after
+Corollary~\ref{cor:original}. Every set of density one contains
+arbitrarily large odd multiples $n$ of $bv$. Take
+$\alpha=2^{1/(n/v)}$. The same odd-degree argument gives
+$k_\alpha=n/v$ and there are no primitive ideals. Thus one
+cannot use a single set for all sequences with $v\to\infty$
+at an unspecified rate.
+
+\subsection{One set for bases in different fields}
+
+At the scale $\mathcal X_m(v)$ even the generator
+$\beta$ can be left unspecified. We use Theorem~\ref{thm:growing}
+to count the original orders $n$ without any restriction
+on the primes dividing $n$.
+
+\begin{corollary}[A common set in the original order]\label{cor:common}
+Fix $0<\sigma<\sigma_*$. On one set of original
+orders $n$ of natural density one, uniformly for \emph{all}
+nontorsion $\alpha$ with
+\[
+       v\ge(\log\log n)\log\log\log n,\qquad
+       m\le(\log v)^\sigma ,
+\]
+we have
+\begin{equation}\label{eq:originalcommon}
+       W_n(p>\mathcal X_m(v))=(1+o(1))\ph(n)H .
+\end{equation}
+For each fixed $D\ge1$ and $G(n)\to\infty$, a density-one set
+depending on $D,G$ gives \eqref{eq:originalcommon} uniformly
+for $m\le D$ and $v\ge G(n)\log\log n$.
+
+Fix $0<\vartheta\le1$ and $\eta>1/(56e^2\log2)$. For
+$m\le(\log v)^\sigma$ and $v\ge n^\vartheta$,
+\eqref{eq:originalcommon} holds uniformly outside a separately chosen
+set of $O_{\sigma,\vartheta,\eta}(N^{1-\vartheta(1-\eta)})$
+orders $n\in[N,2N]$.
+\end{corollary}
+
+Section~\ref{sec:growing} controls the loss at primes $p\mid n$
+by bounding common divisors of $n$ and $p\pm1$, simultaneously
+over the bases.
+
+\axis{Closest results}
+For a fixed ambient field, Pineda Montoya
+\cite[Theorem 1.1, p.~3]{PM} gives $X_1(n;0)$ at every large order.
+For varying fields \cite[Theorem 1.2, p.~4]{PM} gives $X_m(n;0)$
+for ideal norms and for rational primes if no conjugate of $\alpha$
+is its inverse up to torsion. Theorem 1.3 there gives $X_d(n;0)$
+with $O_{d,\eps}(N^{1/2+\eps})$ common exceptional orders.
+Section 11, p.~50 asks for the pointwise result in the remaining
+even-degree case. Theorem~\ref{thm:all} treats every order at a smaller
+scale. Theorem~\ref{thm:conditional} addresses the stated scale
+conditionally. Theorem~\ref{thm:thin} reduces the common exceptional
+set. A positive third term is already implicit in the fixed-field
+and positive-sign arguments of \cite[(4.2), (6.3), pp.~17, 25]{PM}.
+There the available coefficient is $A_0^2/3+r_b(2A_0+r_b-1)$,
+and the calculation on p.~18 permits replacing $A_0^2/3$ by
+$A_0^2/2$ with an arbitrarily small loss. Averaging the logarithms
+of the auxiliary heights and adjusting the number of primes gives
+$A_0^2+2$ and the full fourth term in \eqref{eq:fourcut}.
+Theorem~\ref{thm:lift} also allows unbounded ambient degree.
+
+For rational bases and Lucas or Lehmer numbers, Jaswal
+\cite[Theorems 1.1 and 6.1, pp.~2, 16]{Jaswal} obtains the
+exponent $3/2-\epsilon$ for almost all orders, with uniform
+exceptional-set bounds for each input. The determinant in
+\cite[Section 9]{PM} adapts that method. We include the required part of
+\cite[Theorem 1.4]{PM} in Appendix~\ref{sec:minor}.
+For a fixed real Lehmer pair \cite[Theorem 1.3(i), p.~5]{PMbig}
+reaches a larger, near-quadratic scale counting each primitive
+prime once. The estimates here include the full valuations.
+The twists in \cite[Section 3.4 and Theorem E.1, pp.~15, 100--101]{PMbig}
+and the conditional estimates in
+\cite[Theorems 9.3 and 10.3, pp.~14, 16]{PMsimple}
+address multiplicity one under height hypotheses. We use twists
+to compare the orders before and after descent without assuming
+a radical inequality. In Section~\ref{sec:abc} we separately
+combine the simple-ideal argument of \cite[Theorem 10.3]{PMsimple}
+with the two Frobenius actions to locate the \emph{rational primes}
+at a scale proportional to $\ph(n)^2 H$ in bounded degree. The
+argument extends to any fixed power of $\log n$ in the degree, with
+a factor for the admissible residue classes. Both this result and
+its extension to radicals assume \eqref{eq:abc} alone.
+
+\axis{Proof outline}
+We first transfer cyclotomic weights through a radical and a
+root-of-unity twist. The reduced problem uses the lifted Frobenius
+argument of \cite{PM}. For the inversion action, we need many small
+elements with independent square classes in one residue coset.
+We use an auxiliary field from the algebraic nonresidue method of
+Brox \cite{Brox} and Cogentic \cite{Cogentic}. Cyclic subfields
+of prime conductor then give a sieve at every order. At the larger
+cutoff we count orders that admit many prime cofactors at once.
+Quartic reciprocity and a factorial moment over overlapping lists
+of cofactors yield the smaller exceptional exponent.
+
+Appendix~\ref{sec:witness} supplies the auxiliary field for
+Sections~\ref{sec:box}--\ref{sec:all}. The exceptional-set proofs
+also use it through the individual bound. The subfield results
+in Section~\ref{sec:positive} need only
+Sections~\ref{sec:descent}--\ref{sec:local}, and the mean estimate in
+Section~\ref{sec:maximal} can be read after
+Sections~\ref{sec:descent}--\ref{sec:reduction}.
+
+
+\section{Passing through radicals and roots of unity}\label{sec:descent}
+
+In this section we deduce Theorem~\ref{thm:lift} and
+Corollary~\ref{cor:original} from the bounded-degree estimates
+and the growing-degree estimate proved below. For this purpose we
+keep all positive valuations of the cyclotomic polynomial, even
+at primes dividing the order.
+
+For any nonzero nontorsion $y$, integer $a\ge1$ and set of rational
+primes $\mathcal S$, define
+\[
+ Z_a(y;\mathcal S)=
+ \frac{\displaystyle\sum_{\fq\mid p,\ p\in\mathcal S}
+           \max(0,v_\fq(\Phi_a(y)))\log\N\fq}
+      {[F:\Q]\ph(a)h(y)} ,
+\]
+in any number field $F$ containing $y$. The local degree formula
+makes this independent of $F$. Omit $\mathcal S$ for all primes.
+The only places that contribute are units of $y$. For $p\nmid a$,
+the roots of $\Phi_a$ in characteristic $p$ have order exactly $a$,
+and the valuation is that of $y^a-1$. Thus if every prime
+dividing $n$ is at most $X$,
+\begin{equation}\label{eq:Z}
+  W_n(p>X)=\ph(n)H\big(Z_n(\alpha)-Z_n(\alpha;p\le X)\big).
+\end{equation}
+For arbitrary $X$ the normalized primitive contribution below
+$X$ is at most $Z_n(\alpha;p\le X)$.
+
+\subsection{Two algebraic comparisons}
+
+\begin{lemma}[A radical over the abelian closure]\label{lem:radical}
+Write $k=k_\alpha$, $\gamma=\alpha^k$ and $w=|\mu(M)|$.
+Then $k$ is the least positive exponent with $\alpha^k\in M^{\rm ab}$,
+$[K:\Q(\gamma)]=k$ and $k\mid d/m$. There are a root of unity
+$\xi$ and $\theta\in M$ such that
+\[
+                \gamma^w=\xi\theta,\qquad
+                \Q(\theta^j)=M \quad(j\ge1).
+\]
+In particular $\gamma$ is a root of unity times a number of
+degree at most $mw$, and $w\le 2m^2$.
+\end{lemma}
+\begin{proof}
+Some positive power of $\alpha$ lies in $M$ and $M^{\rm ab}$
+contains all roots of unity. The extension formed by adjoining
+$\alpha$ to $M^{\rm ab}$ is Galois and its group embeds into the roots
+of unity by $\sigma\mapsto\sigma(\alpha)/\alpha$. The image has
+order $k$ and is therefore $\mu_k$. This proves the minimality claim.
+All $k$ conjugates are also conjugate over $\Q(\gamma)$, where
+$\alpha$ satisfies $X^k-\gamma=0$. This gives the degree identity
+and divisibility.
+
+For completeness we give the abelian binomial argument of
+Schinzel \cite[Theorem 2, p.~245]{Schinzel}. Choose $a$ with
+$\gamma^a\in M$. The extension $M(\gamma,\zeta_a)/M$ is abelian.
+For its automorphisms write
+$\sigma\gamma=\gamma\zeta_a^{b_\sigma}$ and
+$\sigma\zeta_a=\zeta_a^{c_\sigma}$, where $\zeta_a$ is a primitive
+$a$th root of unity. Commutation gives
+\[
+  (c_\sigma-1)b_\tau\equiv(c_\tau-1)b_\sigma\pmod a .
+\]
+The greatest common divisor of $a$ and all $c_\sigma-1$ is
+$|\mu_a\cap M|$, which divides $w$. Take a linear combination in
+$\tau$ so that $\sum t_\tau(c_\tau-1)\equiv w\bmod a$.
+With $b=\sum t_\tau b_\tau$ it follows that
+$\gamma^w/\zeta_a^b$ is fixed. Call this number $\theta$.
+A power of $\theta^j$ is a positive power of $\alpha$, which proves
+the assertion on fields. Finally $\ph(w)\le m$ and
+$\ph(w)^2\ge w/2$ by the prime-power formula.
+\end{proof}
+
+\begin{lemma}[Orders in a product of two orbits]\label{lem:orbits}
+Let $a,t\ge1$ and let $L$ be the order of the product of two
+independent uniformly chosen primitive roots of orders $a,t$.
+For any root of unity $\xi$ of order $t$ and any $\theta$ of degree
+$m$ as above,
+\begin{equation}\label{eq:twist}
+        Z_a(\xi\theta;\mathcal S)
+              \le m\,\mathbb E\,Z_L(\theta;\mathcal S).
+\end{equation}
+In particular, with $v$ as in \eqref{eq:reduced}, take
+$a=v/\gcd(v,w)$ and $t=\ord(\xi)$ from Lemma~\ref{lem:radical}.
+Then
+\begin{equation}\label{eq:transfer}
+ Z_n(\alpha;\mathcal S)=Z_v(\gamma;\mathcal S)
+       \le w Z_a(\xi\theta;\mathcal S)
+       \le mw\,\mathbb E\,Z_L(\theta;\mathcal S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j\ge1$, if $a'=a/\gcd(a,j)$ then
+\[
+       \prod_{z^j=y}\Phi_a(z)
+                   =\pm\Phi_{a'}(y)^{\ph(a)/\ph(a')}.
+\]
+Indeed, taking $j$th powers maps primitive $a$th roots onto primitive
+$a'$th roots with equal fibre sizes, by reduction of the unit groups.
+The sign is immaterial. At places where $y$ is a unit every valuation
+of a factor is nonnegative. Elsewhere all their positive parts vanish.
+Taking the norm from $\Q(z)$ to $\Q(y)$ uses just one orbit of
+roots in this identity. Since $h(y)=j h(z)$, it gives
+\[
+      Z_a(z;\mathcal S)\le
+      \frac{j}{[\Q(z):\Q(y)]} Z_{a'}(y;\mathcal S),
+\]
+with equality if the degree is $j$. Apply this first with $j=k$,
+then with $j=w$. No separability of the reductions is needed.
+
+For the twist, multiply $\Phi_a(\xi'\theta)$ over all primitive
+$t$th roots $\xi'$. Up to a root of unity the product is
+\[
+          \prod_{\ell\mid at}
+             \Phi_\ell(\theta)^{\ph(a)\ph(t)\Pr(L=\ell)/\ph(\ell)}.
+\]
+The multiplicity is constant on the primitive roots of each order
+by Galois symmetry, and inversion preserves the uniform law.
+For the norm from $\Q(\theta,\xi)$ to $\Q(\theta)$ we take
+only those $\xi'$ conjugate to $\xi$ over $\Q(\theta)$. There are
+$[\Q(\theta,\xi):\Q(\theta)]\ge\ph(t)/m$ of them, since the
+compositum contains $\Q(\xi)$. Positivity at units
+and $h(\xi\theta)=h(\theta)$ give \eqref{eq:twist}, as before.
+\end{proof}
+
+\subsection{The size of the new order}
+
+The following finite estimate works even when we fix the second
+root. This lets us control losses without any bound on $t$.
+
+\begin{lemma}[Cancellation under a fixed twist]\label{lem:loss}
+Let $g$ have order $a$ in a finite abelian group and fix any
+element $y$. Choose $u$ uniformly among the units modulo $a$.
+Write $L_u=\ord(g^u y)$ and $J_u=a/\gcd(a,L_u)$. Then for every
+$r\mid a$,
+\begin{equation}\label{eq:loss}
+                 \Pr(r\mid J_u)\le1/\ph(r).
+\end{equation}
+For any nonnegative weights $c(r)$ we have
+$\mathbb E\sum_{r\mid J_u}\ph(r)c(r)\le\sum_{r\mid a} c(r)$.
+\end{lemma}
+\begin{proof}
+If $r\mid J_u$ and $r\mid J_{u'}$, both $\gcd(a,L_u)$ and
+$\gcd(a,L_{u'})$ divide $a/r$. The order of
+$g^{u-u'}=(g^u y)/(g^{u'}y)$ divides
+\[
+ \gcd(a,\lcm(L_u,L_{u'}))
+       =\lcm(\gcd(a,L_u),\gcd(a,L_{u'}))\mid a/r .
+\]
+Thus $u\equiv u'\bmod r$. The reduction map on unit groups is
+surjective by the Chinese remainder theorem and has fibres of
+size $\ph(a)/\ph(r)$. This proves \eqref{eq:loss}. Interchange the
+finite sums to obtain the weighted assertion.
+\end{proof}
+
+Return to $L$ in Lemma~\ref{lem:orbits}, and put
+$s=\log v$, $Y=\log s$, $J=a/\gcd(a,L)$. Use Lemma~\ref{lem:loss}
+in $\mu_{at}$, conditioning on the second root. Write $\sigma=1/Y$
+and let $D_\sigma$ be the multiplicative function with
+$D_\sigma(\ell^j)=\ell^{j\sigma}-\ell^{(j-1)\sigma}$
+for primes $\ell$ and $j\ge1$. Since
+$\sum_{r\mid J}D_\sigma(r)=J^\sigma$, the choice
+$c(r)=D_\sigma(r)/\ph(r)$ gives
+$\mathbb E J^\sigma\le\sum_{r\mid a} D_\sigma(r)/\ph(r)$.
+Taking logarithms of the Euler product yields
+\begin{align}
+ \log\mathbb E J^\sigma
+ &\le\sum_{\ell\mid a}\sum_{j\ge1}
+       \frac{\ell^{j\sigma}-\ell^{(j-1)\sigma}}{\ph(\ell^j)}
+ \ll \sigma\sum_{\ell\mid a}\frac{\log\ell}{\ell^{1-\sigma}}
+ \ll 1 .\label{eq:moment}
+\end{align}
+For $\ell\le s^2$ use $\ell^\sigma\le e^2$ and Mertens' estimate.
+For larger $\ell$ use $\sum_{\ell\mid a}\log\ell\le s$.
+In particular,
+\begin{equation}\label{eq:tail}
+   \Pr(J>e^B)\ll e^{-B/Y},\qquad L\ge a/J\ge v/(wJ)
+                            \quad(B>0).
+\end{equation}
+The bound $Z_L(\theta)\le 1+\log 2/h(\theta)\ll m^4$ follows
+from $h(\Phi_L(\theta))\le\ph(L)(h(\theta)+\log 2)$ by factorization
+and the height lower bound in \cite[Lemma 4.2]{BGH}. This also
+works when $L=1$. Thus the contribution in \eqref{eq:transfer}
+from $J>e^B$ is $O(m^7 e^{-B/Y})$.
+
+\subsection{Total finite weight}
+
+\begin{lemma}\label{lem:twistmass}
+Uniformly for $m\le s$ one has $Z_n(\alpha)=1+o(1)$ as
+$v\to\infty$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:transfer} it suffices to treat $Z_v(\gamma)$.
+Write $\gamma=\zeta\beta$ with $\zeta$ torsion and
+$b=[\Q(\beta):\Q]\le mw$ by Lemma~\ref{lem:radical}.
+In particular $h(\gamma)=h(\beta)\ge1/(4b^4)$.
+The product formula gives the positive finite weight before
+normalization as the finite denominator contribution
+$\ph(v)\sum_{\text{finite}}\log^+|\gamma|$ plus the mean of
+$\log|\Phi_v(\gamma)|$ over the complex embeddings. Here and below
+place sums use absolute height weights. At infinity we compare
+with $\ph(v)\log^+|\gamma|$ by averaging over the twists.
+
+For each embedding, replace $\gamma$ by its inverse when its modulus
+exceeds one. Since $\Phi_v$ is reciprocal for $v>1$, the resulting
+logarithm is exactly the error in that comparison. By M\"obius
+inversion it suffices to bound, for $j\mid v$, the average absolute
+value of $\log|1-\gamma^j|$ after the same replacement.
+Condition on an image of $\beta$ in $\Q(\beta,\zeta)$, using its
+inverse in the replacement case, and denote the resulting complex
+number by $z$. Then $|z|\le1$. If $l$ is the order of $\zeta^j$,
+the remaining twist is uniform on at least $\ph(l)/b$ primitive
+$l$th roots. Indeed, over the fixed image of $\Q(\beta)$, embeddings
+induce a uniform orbit on $\zeta^j$. Its size is the degree of
+$\Q(\beta,\zeta^j)$ over $\Q(\beta)$, at least $\ph(l)/b$. The sum of negative parts over \emph{all} such roots
+is at most
+\[
+             \ph(l)\log 2-\log|\Phi_l(z^j)|.
+\]
+For each fixed $\epsilon>0$ the last negative logarithm is at most
+$O_\epsilon(b^5 h(\beta)(jl)^\epsilon)$.
+Indeed, expand by M\"obius inversion into logarithms of
+$|1-z^{jr}|$ for $r\mid l$. Their positive parts are at most
+$\log 2$ and their negative parts are bounded by factoring
+$1-z^{jr}$ into cyclotomic polynomials and applying
+\cite[Proposition 8.1(2), p.~16]{BGH}. The divisor bound absorbs
+the numbers of divisors and the factors $2^{\omega(jr)}\log(2jr)$.
+
+Since $l^\epsilon/\ph(l)$ is bounded for $0<\epsilon<1/2$, the
+conditional mean of the absolute logarithm is
+$O_\epsilon(b^6 h(\beta) j^\epsilon)$, uniformly in the twist.
+Sum over $j\mid v$ and divide by $\ph(v)h(\gamma)$.
+The relative error is $O_\epsilon(b^6 v^{-1+2\epsilon})$
+by the divisor and totient bounds, hence tends to zero for
+$b\le2s^3$. This also deals with twists whose degree grows faster
+than any function of $v$.
+\end{proof}
+
+\subsection{Transfer of the cutoffs and exceptional sets}
+
+The estimates used here for $\theta$ at order $L$ are proved in
+Sections~\ref{sec:reduction}--\ref{sec:many}. Their statements
+are unchanged for $Z_L$ in place of $W_L/(\ph(L)h(\theta))$,
+up to $O(m^4\log L/\ph(L))$, by Lemma~\ref{lem:mass}.
+For the normalized small-prime weight
+the proof of Theorem~\ref{thm:all} gives an error
+$O((\log L)^{-10})$ on decreasing its degree constant.
+We also use the fact that, if $L\to\infty$, $m\le\sqrt{\log L}$
+and $p<L/(2m^4)-1$, only the discarded ideals of
+Lemma~\ref{lem:actions} contribute to $W_L$.
+
+To compare nearby orders, we prove the direct estimates at
+\[
+  \mathcal X_b^+(x)=\mathcal X_b(x)
+           \exp\!\left(\frac{\lambda z_b}{2V_b^5}\right).
+\]
+Here and below the parameters $z_b,V_b$ are evaluated at the displayed
+argument. Section~\ref{sec:positive} supplies the extra term.
+The negative-sign estimates use only the leading asymptotic of
+$\log(\mathcal X_b^+(x)/x)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+For part 1 put $F=(R/m)\log(mY)$, with $x=v$. In
+\eqref{eq:tail} take $B=cF$. The exceptional contribution is $o(1)$
+since $R/m\ge Y/\eta_0$, on choosing $\eta_0$ small enough in
+terms of $c$. For $J\le e^B$ one has $L\ge v e^{-2cF}$,
+since $\log w=O(Y)=o(F)$. The function $B_m(x;c')$ increases
+for large $x$ and $F$ changes by a factor $1+o(1)$ at this lower
+endpoint. Thus $B_m(v;c)\le B_m(L;4c)$.
+Take $4c$ within the range of Theorem~\ref{thm:all} and $\eta_0$
+small enough to allow its degree range also at the lower endpoint.
+The factor $mw\le2m^3$ in \eqref{eq:transfer} is absorbed by the
+stated error bound. This proves part 1.
+
+For part 2 take $B=s/(mY^6)$ in \eqref{eq:tail}. The tail is smaller
+than any fixed negative power of $s$. For $J\le e^B$ we have
+$L\ge v\exp(-2B)$. Uniformly for $m\le D$,
+\[
+             \mathcal X_m(v)\le \mathcal X_m^+(L).
+\]
+Indeed the derivative of $\log\mathcal X_m^+(x)$ with respect to
+$\log x$ is $1+O(1/Y)$ near the lower endpoint and is positive
+thereafter. The cost $O(B+\log w)$ is $o(z_m/V_m^5)$.
+All primitive contributions are discarded when
+\mbox{$L>2m^4(\mathcal X_m(v)+1)$}. For the intervening $L$ we apply
+the stronger direct estimates proved below for
+Theorems~\ref{thm:thin} and~\ref{thm:individual} at $\mathcal X_m^+(L)$.
+For one prime the latter gives the asserted
+bound on its normalized weight, using $L/\ph(L)\ll\log\log L$
+and $\sum_{\fq\mid p}\log\N\fq\le m\log p$.
+All these bounds are uniform in the relevant $L$.
+
+It remains to count $v$ admitting even one exceptional intervening $L$.
+For $N\le v\le2N$ this range is within
+$[N^{1-o(1)},N^{1+o(1)}]$. Cover it by $O(\log N)$ dyadic intervals,
+using an intermediate exponent strictly below the requested $\eta$
+in the estimate for $L$. Given $L$, write
+$a=J b$ with $b\mid L$, and $v=a\gcd(v,w)$.
+The number of possibilities for $v$ is at most
+$N^{o(1)}\tau_0(L) w_{\max}=N^{o(1)}$, since
+$J\le\exp(s/Y^6)$ and $w_{\max}$ is bounded in terms of the degree
+bound on $m$. The union therefore has size $O(N^\eta)$ and is
+independent of the base. There is no exceptional set if $m$ is odd.
+Under \eqref{eq:nr} the same argument applies to the pointwise
+conclusions, increasing $c_1$ slightly within its open range
+when necessary. Finally use Lemma~\ref{lem:twistmass}
+and \eqref{eq:Z} for the assertion on the complementary weight.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:original}]
+In part 1 decrease the two absolute constants so that replacing
+$n$ by $v$ and $c$ by $3c$ in the first cutoff covers $B_m(n;c)$
+and preserves the degree condition, just as in the preceding proof.
+For part 2 the loss in $\log X_m$ in moving from $n$ to $v$
+is at most $(1+O(1/Y))\log g$. For the third-term assertion the reduced cutoff
+$\mathcal X_m(v)$ affords a coefficient difference
+$\mathcal L+\delta+O(1/V_m)$ at $n$. For the fourth-term assertion
+the difference in the fourth coefficient is $\mathcal L+\delta$.
+In both cases the margin more than compensates. The possible $g$ number $N^{o(1)}$ in
+$[N,2N]$ for $n$, and $v$ ranges from $N^{1-o(1)}$ to $2N$.
+Use the same dyadic covering and intermediate exponent to count
+$n=gv$. In both cases $g\le v$ for large $n$. The same reasoning
+with a slightly larger $c_1$ applies in the conditional tradeoff.
+\end{proof}
+
+We now return to $x=n$ to prove the direct estimates used in
+the transfer. When we return to the reduced order we specify this
+explicitly.
+
+
+\section{Reduction to two Frobenius actions}\label{sec:reduction}
+
+We give a version of \cite[Sections 2--3 and Appendix A]{PM} valid for
+$d\le\sqrt{s}$. Two variables suffice here. We give variants for
+larger degrees in Propositions~\ref{prop:relative} and~\ref{prop:abc}. We write $\omega(n)$
+for the number of distinct prime factors and $\tau_0(n)$ for the
+number of positive divisors. We use $\tau_0(n)=n^{o(1)}$,
+$\omega(n)\ll s/Y$ and $n/\ph(n)\ll Y$. The second estimate follows
+from $\omega(n)!\le n$. For the third, use Mertens' product estimate on
+primes up to $s$ and bound the remaining product by
+$(1-1/s)^{-\omega(n)}$.
+
+\begin{lemma}[Full mass]\label{lem:mass}
+Uniformly for $d\le\sqrt{s}$ we have
+\begin{equation}\label{eq:mass}
+ H^{-1}\le4d^4,\qquad
+ W_n(\PP_n)=\ph(n)H+O\big(d^5H\,2^{\omega(n)}\log(2n)\big)
+           =(1+o(1))\ph(n)H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \cite[Lemma 4.2 and Propositions 8.1--8.2]{BGH}. The height of the
+cyclotomic value $\Phi_n(\alpha)$ differs from $\ph(n)H$ by at most
+$2^{\omega(n)}\log(\pi n)$. Compute this height on the reciprocal.
+At a primitive ideal every proper cyclotomic factor is a unit, so the
+primitive terms give exactly $W_n(\PP_n)$. Each archimedean contribution
+before averaging is at most $10^{14}d^5H\,2^{\omega(n)}\log(2n)$.
+For $n\ge2^{d+1}$, true here for large $n$, each nonprimitive positive
+valuation is at most $v_\fp(n)$, contributing in total at most $\log n$
+after averaging. The first bound in \eqref{eq:mass} follows from the
+height lower bound in the cited lemma and absorbs the other errors.
+\end{proof}
+
+\begin{lemma}[Two actions]\label{lem:actions}
+Uniformly for $d\le\sqrt{s}$, after discarding ideals of total weight at most $n^{9/10+o(1)}H$,
+each remaining $\fp\in\PP_n$ is unramified. There exist
+$\epsilon\in\{+1,-1\}$ and an integer $1\le t\le2d^4$ with the
+following property. For every positive multiple $T$ of $t$ put
+\[
+ \theta=\alpha^T,\qquad M=\Q(\theta),\qquad
+ \fq=\fp\cap M,\qquad u=n/\gcd(n,T).
+\]
+Then $\theta$ has residue order $u$ at $\fq$ and
+\begin{equation}\label{eq:sign}
+    u\mid p-\epsilon,\qquad a_\fp\le v_\fq(\theta^n-1).
+\end{equation}
+The completion $M_\fq$ is unramified of degree one for $\epsilon=+1$
+and degree two for $\epsilon=-1$. Arithmetic Frobenius preserves $M$ and
+sends $\theta$ to $\theta^\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Write $E$ for the normal closure of $K$. Its degree is at most
+$d!=n^{o(1)}$ in our range. Choose for each $\fp$ a prime $\fw$ of $E$
+above it and put $A=v_\fw(\alpha^n-1)\ge a_\fp$. Distinct $\fp$ give
+distinct $\fw$. Since $p\nmid n$, two $\fw$-units with the same residue
+and congruent $n$th powers modulo $\fw^A$ are congruent modulo $\fw^A$.
+This follows by factoring the difference of powers.
+
+For any fixed nonzero $x\in E$ the weight of ideals with
+$v_\fw(x)\ge A$ is at most $[E:\Q]h(x)/d$, by computing the height on
+$x^{-1}$. If $\fp$ ramifies, some inertia element at $\fw$ moves
+$\alpha$, by the tower formula for ramification and the inertia order
+formula. Its image $\beta\ne\alpha$ satisfies
+$\beta\equiv\alpha\bmod\fw^A$ by the lifting observation.
+Grouping by the at most $d$ conjugates and using
+$h(\beta-\alpha)\le 2H+\log 2$ bounds the weight by $n^{o(1)}H$.
+
+For an unramified $\fp$ choose an arithmetic Frobenius lift $\sigma$
+at $\fw$, using surjectivity onto the residue Galois group.
+Even if $E$ ramifies at $p$, the inertia groups for $\fw/p$
+and $\fw/\fp$ coincide since $e(\fp/p)=1$. Thus inertia fixes
+$K$ and $\beta=\sigma(\alpha)$ is independent of the lift.
+It satisfies
+$\beta\equiv\alpha^p\bmod\fw^A$, again by lifting. The residue
+$r=p\bmod n$ satisfies $r^j=1\bmod n$ for some $j\le d$, the residue
+degree of $\fp$.
+
+We claim there are at most $n^{2/5+o(1)}$ possible $r$. For a fixed $j$
+and each $q^a\Vert n$ put $g_q=\gcd(j,\ph(q^a))$.
+The prime-power unit groups give at most $2\prod_{q\mid n}g_q$
+solutions. Prime powers with $q^a/g_q\le s^{3/4}$ satisfy
+$q^a\le s^{5/4}$. We can write $\ph(q^a)=g_qh_q$ with
+$h_q\le s^{3/4}$. Each triple $(a,g_q,h_q)$ determines at most one $q$,
+since $q^{a-1}(q-1)$ is strictly increasing. There are at most
+$O((\log s)\tau_0(j)s^{3/4})=s^{3/4+o(1)}$ such triples, so the
+corresponding terms contribute $o(s)$ to $\sum\log g_q$. For the rest,
+$\log g_q\le\frac12\log s$ and
+$\log(q^a)>\log g_q+\frac34\log s$, giving
+$\log g_q\le\frac25\log(q^a)$. This proves the claim, also after
+summing over $j$. The counting step follows \cite[Lemma A.5]{PM}.
+
+For each such residue choose integers $a,b$, not both zero, with
+$|a|,|b|\le\ceil{\sqrt n}$ and $a+rb\equiv0\bmod n$ by pigeonholing.
+Then $\alpha^a\beta^b-1$ vanishes modulo $\fw^A$. If nonzero its height
+is at most $2\ceil{\sqrt n}H+\log2$. Grouping by $(r,\beta)$ bounds
+the weight of these cases by $n^{2/5+1/2+o(1)}H$.
+
+Otherwise $\alpha^a\beta^b=1$, so comparison of heights gives
+$|a|=|b|>0$. Thus $\beta=\zeta\alpha^\epsilon$ for a root of unity
+$\zeta$ of order $t$. Since $\zeta\in\Q(\alpha,\beta)$ and
+$\ph(t)^2\ge t/2$, we have $t\le2d^4$. The latter totient inequality
+follows by checking each prime power. Raising to the $T$th power gives
+$\sigma(\theta)=\theta^\epsilon$. This yields the order and the
+divisibility in \eqref{eq:sign}. The valuation comparison follows from
+$\alpha^n-1\mid\alpha^{Tn}-1$ in the local ring and lack of ramification.
+The restriction of $\sigma$ to $M$ preserves $\fq$ and has order one or
+two according to the sign, since $\theta$ is nontorsion. It extends to
+the completion with the same order and there induces arithmetic
+Frobenius. The order equals the residue degree in an unramified local
+extension. This argument requires no normality of $M/\Q$.
+\end{proof}
+
+For fixed $D$ and $d\le D$ we use
+\begin{equation}\label{eq:T}
+             T=\lcm(1,\ldots,2D^4).
+\end{equation}
+Then $[M:\Q]=m$. Indeed two conjugates of $\alpha$ have the same $T$th
+power exactly when their quotient is torsion, by the same degree bound
+on its order. No other power identifies more conjugates. If the negative
+sign occurs, inversion on $\theta$ gives an automorphism of $M$ of
+order two, so $m$ is even. For growing degree we take $T=t$ separately
+for each ideal, as in \cite[Appendix A]{PM}.
+
+\section{Local logarithms and auxiliary elements}\label{sec:local}
+
+Throughout this section $b$ denotes the degree of the field
+generated by the local auxiliaries and $\iota$ the residue
+index used in the bound. We use Yu's estimate for $p$-adic logarithms with Stewart's choice
+of auxiliary variables \cite{Yu,Stewart}. Let $x_1,\ldots,x_k$ be
+multiplicatively independent, $k\ge10$, generating a number field
+$J'$ of degree $b$. Suppose they are units at a prime of $J'$ unramified
+over $p\ge5$, with residue cardinality $U$. Let $x_0$ generate the
+$2$-primary roots of unity of $J'$, and let $G$ be the group generated
+by the reductions of $x_0,\ldots,x_k$. If $x_0,\ldots,x_k$ are
+independent in $J'^\times/J'^{\times2}$ put $\iota=(U-1)/|G|$.
+Otherwise put $\iota=1$. In both cases set
+\[
+ \Omega=\max\left\{\frac{U}{\iota}
+       \left(\frac{k}{\log U}\right)^k,e^k\log U\right\}.
+\]
+By Kummer theory the square classes are independent precisely when
+adjoining all their square roots gives degree $2^{k+1}$.
+
+For an integer $B\ge2$ we will use
+\begin{equation}\label{eq:yu}
+ v(x_1^B-1)\ll
+ P\left(7e\,\frac{p-1}{p-2}\,b\right)^k
+                \Omega\prod_{i=1}^k h(x_i)
+\end{equation}
+with an absolute implied constant, where
+\[
+ P=\sqrt{k+1}\,b^2\logstar b\,
+    \frac{\max\{\log(e^4(k+1)b),\log U\}}{(\log U)^2}
+    \max\{\log B,(k+1)(k+\log b),(k+1)\log U\}
+\]
+and $\logstar b=\max(1,\log b)$. We can increase $U/\iota$ in
+$\Omega$ to any convenient upper bound.
+
+Here are the details from Yu's main theorem
+\cite[(1.6)--(1.18), (1.28)--(1.31), pp.~320--324]{Yu}.
+Use the $C_1$ bound in case (III), with Kummer prime $2$,
+putting $x_1$ last and taking its exponent $B$, all other
+exponents zero. Condition (1.17) holds since $v(0)=+\infty$.
+For odd $p$, (1.5) needs no extension of the ground field.
+In the independent square-class case Yu's index equals $\iota$
+by (1.8). In the other case replacing his index by one increases
+the bound weakly. In (1.9) we have $a^{(1)}=7(p-1)/(p-2)$ and
+\[
+ k^k\max\left\{\frac{U}{\iota(\log U)^{k+1}},\frac{e^k}{k^k}\right\}
+       =\frac{\Omega}{\log U},\qquad
+ \frac{(k+1)^{k+1}}{k!}\ll e^k\sqrt{k+1}.
+\]
+The second denominator $\log U$ in $P$ is already outside the
+maximum in (1.9). Finally the height lower bound in
+Lemma~\ref{lem:mass} gives $h(x_i)\ge1/(4b^4)$, so the first entry
+of (1.13) is $O(\log B+\log b)$ from above. Its other entries are
+bounded by an absolute constant times the last maximum in $P$.
+This proves \eqref{eq:yu}. Keeping the two residue logarithms, as
+in the proof of \cite[Lemma 3.1, pp.~301--302]{Stewart}, matters for
+the individual bound.
+
+In all applications $b,k$ are bounded by powers of $s$,
+$k=o(s)$ and $\log U\asymp s$, so that
+\begin{equation}\label{eq:prefactor}
+ P\ll \sqrt{k+1}\,b^2\logstar b\,
+                       \big((\log B)/s+k+1\big).
+\end{equation}
+
+\axis{Positive sign}
+When $M_\fq=\Q_p$, take $x_1=\theta$, $B=n$ and $k-1$ rational primes.
+One can choose these from any $k$ distinct primes different from $p$.
+Their classes in the rational vector space of $M^\times$ modulo torsion
+are independent. If the class of $\theta$ lies in their span, remove
+a prime appearing with nonzero coefficient, and otherwise remove any
+one. The generated field is $M$, with $U=p$.
+
+\axis{Negative sign}
+We will have a field $F$ of degree $f$, an involution $\tau$, and a
+prime $\ff$ above $p$ with $F_\ff/\Q_p$ unramified quadratic and
+$\tau$ inducing Frobenius there. Fix embeddings at $\fq,\ff$ into a
+common algebraic closure of $\Q_p$. Both completions and the completion
+of $J=MF$ coincide, by uniqueness of the unramified quadratic extension.
+The local Frobenius restricts to an automorphism $\rho$ of $J$ sending
+$\theta$ to its inverse and acting as $\tau$ on $F$. Write
+$w=|\mu(J)|$, where $\mu$ denotes the group of roots of unity. Then
+$w\le2(fd)^2$ by the totient bound.
+
+Extract
+\[
+     \theta=\xi x_1^{2^j},\qquad \xi\in\mu(J),\quad x_1\in J^\times ,
+\]
+with $j\ge0$ maximal. Such a maximum exists by the height lower bound in
+bounded degree, applied for this $J$. Thus $x_1$ is a unit at the prime
+and its class modulo $\mu(J)J^{\times2}$ is nonzero. Moreover
+$x_1\rho(x_1)$ is torsion because its $2^j$th power is torsion. We have
+\begin{equation}\label{eq:extraction}
+ B=w2^j n,\qquad h(x_1)=2^{-j}T H,\qquad
+ v(x_1^B-1)=v(\theta^{wn}-1)\ge a_\fp .
+\end{equation}
+Valuations here agree in the common unramified completion.
+
+Suppose we have a collection of $\ff$-units $y\in F$ with
+$\tau(y)=y^{-1}$, spanning dimension at least $k+1+\log_2 d$ in
+$F^\times/F^{\times2}$. Passage to $J^\times/J^{\times2}$ loses at most
+$\log_2 d$ dimensions, since $r$ independent classes becoming squares
+would give a degree-$2^r$ subextension of $J/F$. Passage modulo torsion
+loses at most one more. Choose $k-1$ elements $x_2,\ldots,x_k$ from the
+collection independent together with $x_1$ modulo torsion and squares
+in $J$. This independence persists in $J'=\Q(x_1,\ldots,x_k)$. It
+implies multiplicative independence, since dividing the exponents in
+a relation by the largest common power of two would give a torsion
+product with an odd exponent. The generator $x_0$ of the $2$-primary
+roots of unity in $J'$ is a nonsquare there. Including it gives
+independence modulo squares.
+
+The completion of $J'$ is still unramified quadratic. Otherwise
+Frobenius would fix $x_2$ and hence $x_2=x_2^{-1}$, a contradiction.
+Thus $U=p^2$ and $b\le f[M:\Q]$. Every generator of $G$ has norm to
+$\F_p$ in the reduction of $\mu(J)$, giving $|G|\le w(p+1)$. If the
+chosen $y$ also have residues in the subgroup of order $u$ generated
+by $\overline\theta$, we have the stronger bound
+\begin{equation}\label{eq:group}
+                    |G|\le w\min\{u2^j,p+1\}.
+\end{equation}
+In fact every residue generator has order dividing $wu2^j$ by
+\eqref{eq:extraction}, and the residue group is cyclic. This use of the
+order $u$ is what permits a bound essentially proportional to $n$ even
+when $p/n$ is large.
+
+\section{Square classes in one residue coset}\label{sec:box}
+
+The following consequence of the algebraic nonresidue method in
+\cite{Brox,Cogentic} is proved in Appendix~\ref{sec:witness}.
+
+\begin{lemma}[Auxiliary field]\label{lem:field}
+For every sufficiently large prime $p$ there are a number field $F$ of
+degree $f\le8$, an involution $\tau$ of $F$ and a prime $\ff$ above $p$
+such that
+\[
+  \log(2|\Delta_F|)\ll\sqrt{\log p\log\log p},\qquad
+  F_\ff/\Q_p\text{ is unramified quadratic},\qquad
+  \tau\text{ induces Frobenius at }\ff .
+\]
+Here $\Delta_F$ denotes the field discriminant and the constant is
+absolute.
+\end{lemma}
+
+\begin{lemma}[Square classes in a box]\label{lem:box}
+Let $F$ be any number field of degree $f\le8$ with an involution $\tau$
+of order two. Suppose $Z\to\infty$ and $|\Delta_F|\le Z^{1/100}$.
+The elements
+\[
+ y(z)=\frac{z}{\tau(z)},\qquad
+ 0\ne z\in\OO_F,\quad |\sigma z|\le Z^{1/f}
+                       \quad\text{for every embedding }\sigma
+\]
+represent at least $Z^{9/10}$ distinct classes in $F^\times/F^{\times2}$
+for all sufficiently large $Z$. If $\log(2|\Delta_F|)=o(\log Z)$, they
+represent at least $Z^{1-o(1)}$ classes.
+\end{lemma}
+\begin{proof}
+The lattice of algebraic integers has covolume at most
+$\sqrt{|\Delta_F|}$ in the real and complex embedding coordinates.
+Its shortest nonzero vector has length at least one by the norm.
+Minkowski's second theorem gives $f$ independent algebraic integers
+with all coordinates $O(\sqrt{|\Delta_F|})$. Taking nonnegative integer
+coefficients up to a sufficiently small absolute multiple of
+$Z^{1/f}/\sqrt{|\Delta_F|}$ gives
+$\gg Z|\Delta_F|^{-f/2}$ nonzero elements in the box.
+
+Each absolute norm is at most $Z$. For a prescribed norm $1\le b\le Z$
+there are at most $Z^{o(1)}$ elements in the box. Indeed at most
+$\tau_0(b)^f$ ideals have norm $b$ by prime ideal factorization.
+Generators of the same ideal differ by units. Every absolute conjugate
+of a box element lies between $Z^{-(f-1)/f}$ and $Z^{1/f}$, again by
+the norm. Relative to a fixed generator in the box, the logarithms of
+the absolute conjugates of the units lie in $[-\log Z,\log Z]^f$.
+Divide this cube into boxes of side less than $1/(4\cdot8^4)$.
+Two units in the same small box have quotient of height less than
+$1/(4\cdot8^4)$, hence a root of unity by \cite[Lemma 4.2]{BGH}.
+The roots of unity are bounded in number in these degrees, and there
+are $O((1+\log Z)^8)$ small boxes.
+
+If $y(z),y(w)$ have the same square class, $y(zw)$ is a square. In
+particular, with $E=F^{\langle\tau\rangle}$,
+\[
+          \N_{F/E}(zw)=\frac{(zw)^2}{y(zw)}
+\]
+is a square in $F$. Its valuation at every prime of $E$ away from
+$\Delta_F$ is even by lack of ramification. On taking norms from $E$
+to $\Q$, the squarefree part of
+$|\N_{F/\Q}z|\cdot|\N_{F/\Q}w|$ thus divides $|\Delta_F|$.
+The number of ordered pairs of possible norms is at most
+\[
+       \sum_{b\mid|\Delta_F|}\ \sum_{r\le Z/\sqrt b}\tau_0(br^2)
+            \le Z^{1+o(1)}
+\]
+by the ordinary divisor bound. Multiplicities cost $Z^{o(1)}$ as shown
+above. Cauchy--Schwarz on the class sizes now gives at least
+$Z^{1-o(1)}|\Delta_F|^{-f}$ classes. Since $f/100\le0.08$, this proves
+both claims.
+\end{proof}
+
+If $Z<p$ in Lemma~\ref{lem:box}, all the $y(z)$ are $\ff$-units, since
+their two coordinates have nonzero norm of size less than $p$. Their
+heights are at most $(\log Z)/f$ by using the integral projective
+coordinates $[z:\tau(z)]$. Under the local assumptions of
+Lemma~\ref{lem:field} the residues lie in the cyclic norm-one group of
+size $p+1$. Let $u\mid p+1$. Among $A$ distinct square classes there is
+a residue coset modulo the subgroup of order $u$ meeting at least
+$Au/(p+1)$ of them. Divide representatives of those classes by one fixed
+representative from that coset. The resulting ratios retain the same
+number of distinct square classes and have residues in the subgroup of
+order $u$. Their heights are at most $2(\log Z)/f$, either by
+subadditivity or by the coordinates $[z\tau(w):w\tau(z)]$.
+
+\subsection{An individual prime at the larger cutoff}
+
+For the individual bound and the direct estimates at the larger
+cutoff we work up to
+$\mathcal X_m^+(n)$, which exceeds the cutoff in
+Theorem~\ref{thm:individual}.
+
+Use \eqref{eq:T} and the negative sign. Put $Q=\mathcal X_m^+(n)/n$. Then
+\[
+          \log Q\sim\frac{\lambda s}{2mY},\qquad
+          n/T-1\le p\le nQ,\qquad \log p\sim s .
+\]
+For a fixed $\kappa>1$ take $Z=Q^\kappa<p$ in the field of
+Lemma~\ref{lem:field}. There $\log(2|\Delta_F|)\ll\sqrt{sY}=o(\log Q)$.
+The subgroup generated by $\overline\theta$ has index
+$(p+1)/u\le (T+1)Q$ in the norm-one group. We obtain at least
+$Q^{\kappa-1-o(1)}$ distinct square classes of ratios as above, with
+\begin{equation}\label{eq:L}
+                 h(y)\le L=\frac{2\kappa}{f}\log Q .
+\end{equation}
+Their span has dimension at least
+$(\kappa-1-o(1))\log_2 Q$. This suffices for the negative-sign construction
+of Section~\ref{sec:local} with $k=\floor{2Y/\kappa}$, since
+$(\log Q)/Y\to\infty$.
+
+By \eqref{eq:group}, $U/\iota=p^2|G|/(p^2-1)$ can be majorized by
+$2w\min\{u2^j,p+1\}$. In the enlarged maximum the first term dominates,
+as $\log u\sim s$ and $k\log s=O(Y^2)=o(s)$. To see why the extraction
+in \eqref{eq:extraction} costs no uniformity, note that
+\begin{equation}\label{eq:cancel}
+  2^{-j}\min\{u2^j,p+1\}\big((\log B)/s+k+1\big)\ll_D n(k+1).
+\end{equation}
+For $j\le3s$ use the first entry in the minimum. Otherwise use
+$p\le\exp((1+o(1))s)$ and the exponential decay in $j$.
+Substituting \eqref{eq:L} and \eqref{eq:prefactor} in \eqref{eq:yu},
+keeping the exponent $k-1$ on $L$, gives
+\begin{equation}\label{eq:one}
+ a_\fp\ll_D \frac{(k+1)^{3/2}}{L}\,nH
+       \left(7e\frac{p-1}{p-2}\frac{mf kL}{2\log p}\right)^k .
+\end{equation}
+Since $L\asymp_{D,\kappa}s/Y$, the prefactor outside $nH$ and
+the $k$th power is $s^{-1+o(1)}$. The base of that power is at most
+\[
+    (1+o(1))\,7e\frac{m\kappa k\log Q}{s}
+               \le (1+o(1))\,7e\lambda=e^{-1}(1+o(1)).
+\]
+This gives $a_\fp\le nH s^{-1-2/\kappa+o(1)}$.
+Taking $\kappa$ arbitrarily close to one proves
+\eqref{eq:individual} for this sign. The discarded ideals satisfy a
+stronger bound by Lemma~\ref{lem:actions}, since $\log\N\fp\ge\log 2$.
+We handle the positive sign in Section~\ref{sec:positive}.
+
+\section{A bound at every order}\label{sec:all}
+
+We prove Theorem~\ref{thm:all}. We will count cofactors in a single
+progression. In the proof at the larger cutoff we will use the same
+sieve with the roles of the order and the cofactor interchanged.
+
+\begin{lemma}[Gallagher's larger sieve {\cite{Gallagher}}]\label{lem:Gallagher}
+Suppose a set of $M_0>0$ distinct integers in an interval of length $X\ge2$
+occupies at most $\nu_q$ residue classes modulo each prime $q$ in a
+finite set $\mathcal Q$. Then
+\[
+      M_0\left(\sum_{q\in\mathcal Q}\frac{\log q}{\nu_q}-\log X\right)
+                 \le \sum_{q\in\mathcal Q}\log q .
+\]
+\end{lemma}
+\begin{proof}
+Sum $\log|u-v|$ over ordered distinct pairs from the set. The sum is
+at most $M_0^2\log X$. For each $q$, Cauchy--Schwarz gives at least
+$M_0^2/\nu_q-M_0$ congruent ordered distinct pairs. Each contributes
+at least $\log q$ to the sum, with contributions from distinct primes
+adding by factorization of the difference. Rearranging proves the bound.
+\end{proof}
+
+\subsection{Two local estimates}
+
+Put
+\[
+      A=R/d,\qquad L=\log(dY),\qquad W=\sqrt{sY},\qquad E=cAL .
+\]
+We choose a small absolute $\kappa>0$ in the first estimate, then a
+constant $0<b_0<\kappa$ for the range of sieving primes, then
+$c>0$ sufficiently small in terms of $b_0$. Finally take $\eta_0$
+sufficiently small in terms of the preceding constants. Uniformly in
+the degree range of Theorem~\ref{thm:all},
+\[
+                 A\ge Y/\eta_0,\qquad Y=o(AL),\qquad AL=o(W).
+\]
+For the last estimate use $\log(dY)/d\le\log Y$ for large $Y$.
+Take the individual $T=t\le 2d^4$ of Lemma~\ref{lem:actions}.
+For $p\le X=n\exp(E)$ retained there we have
+\[
+    p=uh\pm1,\qquad u=n/\gcd(n,t),\qquad
+    1\le h\le(2d^4+1)e^E,\qquad \log p\sim s .
+\]
+There are $O(d^8 e^E)$ candidate rational primes. For each $p$, the
+local degree formula gives
+\begin{equation}\label{eq:localcount}
+                  \sum_{\fp\mid p}\log\N\fp\le d\log p .
+\end{equation}
+
+\axis{Saving relative to the order}
+For the negative sign we have, with absolute implied constants,
+\begin{equation}\label{eq:pointwiseall}
+                 a_\fp\le s^{O(1)}nH\exp(-2\kappa A).
+\end{equation}
+Indeed, choose the field of degree at most eight from
+Lemma~\ref{lem:field} and the box of Lemma~\ref{lem:box} with
+$Z=\exp(C_0 W)<p$, where $C_0$ is an absolute constant large enough for
+$|\Delta_F|\le Z^{1/100}$. The logarithm of the cofactor $(p+1)/u$ is
+$O(Y+E)=o(W)$. The selection in Section~\ref{sec:box} thus gives at
+least $Z^{9/10-o(1)}$ square classes of ratios with residues in the
+subgroup of order $u$ and heights $O(W)$. The dimension of their span
+is $\gg W$, greater than $k+1+\log_2d$ for $k=\floor{\kappa A}$.
+
+In \eqref{eq:yu} the degree is at most $8d$, the residue cardinality
+is $p^2$, and $U/\iota\ll d^2\min(u2^j,p+1)$ by \eqref{eq:group}.
+In the enlarged maximum the first term dominates since $k\log s=o(s)$
+and $\log u\sim s$. For $j\le3s$ use $2^{-j}u2^j=u$, and for larger
+$j$ use $2^{-j}(p+1)$ to absorb the factor $j$ in the logarithm of the
+exponent. As $t\le2d^4$ we obtain, with an absolute constant $C_1$,
+\[
+        a_\fp\le s^{O(1)}nH(C_1dkW/s)^k .
+\]
+Choose $\kappa$ so that $C_1\kappa<e^{-3}$. Since $dAW=s$ and
+$A\to\infty$, this proves \eqref{eq:pointwiseall}.
+
+\axis{Saving relative to the prime}
+Suppose, still with negative sign, that a field $F$ of degree
+$f\le(dY)^{1/4}$ admits a prime with unramified quadratic completion
+at $p$ and a global involution $\tau$ inducing Frobenius there. Suppose
+it has $\gg s^3/f$ independent square classes represented by local
+units $y$ with $\tau(y)=1/y$ and $h(y)\ll A$, with absolute constants.
+Then
+\begin{equation}\label{eq:primeall}
+                         a_\fp\le s^{O(1)}pH e^{-6E}.
+\end{equation}
+Take $k=\ceil{6E}$. The field and torsion arguments in
+Section~\ref{sec:local} apply also to this $f$, with degree at most
+$fd$ and $w\le2(fd)^2$. The supply of classes exceeds $k+1+\log_2d$.
+We have $k\log s=o(s)$ and $U/\iota\ll(fd)^2p$. All factors outside
+the power in \eqref{eq:yu} cost at most $s^{O(1)}pH$, since $d,f,k,t$
+are polynomial in $s$ and $2^{-j}j\ll1$. The base of the power is
+\[
+               O(dfk A/s)=O(fL/(dY))
+                   =O(\log(dY)/(dY)^{3/4})=o(1).
+\]
+This proves \eqref{eq:primeall}. For the positive sign use the same
+$k$ and rational auxiliary primes below $s^2$. Their heights are
+$O(Y)=O(A)$ and the degree is at most $d$, so \eqref{eq:primeall}
+holds as well. By \eqref{eq:localcount}, all primes satisfying this
+estimate contribute at most $s^{O(1)}e^{-4E}=o(1)$ after division by
+$\ph(n)H$.
+
+\subsection{Cyclic fields and power residues}
+
+Put
+\[
+      J=\floor{\tfrac14\log_2(dY)},\qquad M_0=\exp(b_0 A).
+\]
+We claim that every remaining prime $p$ must satisfy
+\begin{equation}\label{eq:cyclic}
+ p\in(\F_q^\times)^{2^\ell}
+       \qquad\text{for every prime }\sqrt{M_0}\le q\le M_0
+       \text{ with }\ell=v_2(q-1)\le J.
+\end{equation}
+Here $q\ge s^{10}$ upon taking $\eta_0$ small enough, and $q<p$.
+
+If \eqref{eq:cyclic} fails, Frobenius at $p$ acts nontrivially on the
+cyclic subfield of $\Q(\zeta_q)$ of degree $2^\ell$. This follows
+from the action $\zeta_q\mapsto\zeta_q^p$. In the chain of subfields
+choose the smallest $F$ on which it is nontrivial. The restriction to
+$F$ has order two since it fixes the subfield of index two. Thus $F$
+has the desired unramified quadratic completion and involution $\tau$.
+Its degree $f$ is at most $2^J$.
+
+\begin{lemma}[Short elements in a cyclic field]\label{lem:cyclicshort}
+Let $q$ be an odd prime and $F\subseteq\Q(\zeta_q)$ of degree $f$
+with an involution $\tau$ of order two. Suppose
+$f\log q=o(s)$, $\log p\sim s$ and $p\ne q$. There is an absolute
+constant $C_*$ such that for all sufficiently large $s$ there are
+at least $s^{9/8}$ independent classes modulo squares in $F$,
+represented by elements $y$ that are units above $p$ and satisfy
+\begin{equation}\label{eq:cyclicshort}
+          \tau y=1/y,\qquad f h(y)\le\tfrac54Y+C_*f\log q .
+\end{equation}
+If $q\ge s^{10}$ there are at least $s^3$ such classes.
+\end{lemma}
+\begin{proof}
+Use the geometry-of-numbers construction in
+\cite[Lemmas 5.2 and 7.4]{PM}, now in a cyclic auxiliary field.
+The discriminant satisfies $|\Delta_F|\le q^f$ by the tower law
+and the cyclotomic discriminant $q^{q-2}$.
+Take $x=s^{5/4}q^{C f}$, where $C\ge10$ is an absolute
+constant chosen sufficiently large. Ford and Luca
+\cite[Lemma 7, p.~4]{FL}, with prime base $q$ and exponent one,
+give
+\[
+           \pi(x;q,1)\gg\frac{x}{q^{3/2}\log q\log x}.
+\]
+The finitely many small $q$ outside their range are covered by
+the prime number theorem in fixed progressions. The bound
+dominates $\sqrt x$ uniformly, and after removing primes
+$\le\sqrt x$ there remain at least $s^{9/8}$ choices, or
+at least $s^3$ when $q\ge s^{10}$. For instance,
+$\log x\ll Y f\log q$, and $q^{C f-3/2}/(f\log^2 q)$ is
+bounded below by an absolute positive multiple of $q^2$.
+
+Each such prime $r$ splits completely in $F$. At a chosen prime
+$\mathfrak r$ above it, Minkowski's convex body theorem gives
+$0\ne z_r\in\mathfrak r$ with
+\[
+             |\sigma z_r|\le2|\Delta_F|^{1/(2f)}r^{1/f}
+                      \qquad(\sigma:F\hookrightarrow\mathbb C).
+\]
+Indeed use real intervals and complex disks of this radius in the
+embedding lattice of the ideal, of covolume
+$2^{-r_2}\sqrt{|\Delta_F|}r$ for $r_2$ complex pairs.
+The residual ideal $(z_r)/\mathfrak r$ has norm at most
+$2^f q^{f/2}<\sqrt x$. Thus the only prime above any selected
+rational prime that occurs in $(z_r)$ is $\mathfrak r$, to exponent one.
+Since $\tau\mathfrak r\ne\mathfrak r$, the ratios $z_r/\tau z_r$
+have an identity matrix of valuations at the chosen ideals.
+Their coordinates have norms less than $x^{3/2}<p$ for large $s$.
+The displayed embedding bound gives \eqref{eq:cyclicshort}
+with $C_*=C+2$.
+\end{proof}
+
+Applying the lemma to the smallest field above is valid since
+$f\log q\le(dY)^{1/4} b_0R/d=o(s)$. The resulting heights
+are $O(A)$ and the supply exceeds $s^3/f$. Hence failure of
+\eqref{eq:cyclic} implies \eqref{eq:primeall}, as claimed.
+
+
+\subsection{The contribution of each level}
+
+There are absolute $c_2,C_5>0$ such that for every sufficiently large
+$2^\ell$ and all $x\ge (2^\ell)^{C_5}$,
+\begin{equation}\label{eq:FordLuca}
+ \pi_\ell(x)=\#\{q\le x:q\text{ prime},\ v_2(q-1)=\ell\}
+               \ \ge\ c_2\,\frac{x}{2^\ell\log x}.
+\end{equation}
+This is \cite[Lemma 7]{FL} with prime base two. The difference of
+their two progression counts imposes exact valuation, and the factor
+$\sqrt2\log 2$ is absorbed into the constant. Fix an absolute lower
+threshold $\ell_0$. For $\ell_0\le\ell\le J$ the bound applies from
+$\sqrt{M_0}$ onward, on decreasing $\eta_0$ if necessary, because
+$A\ge Y/\eta_0$ and $2^J\le s^{1/8}$. Uniformly in these $\ell$,
+\begin{equation}\label{eq:levels}
+          \sum_{\substack{\sqrt{M_0}\le q\le M_0\\v_2(q-1)=\ell}}
+                   \frac{2^\ell\log q}{q}\gg\log M_0 .
+\end{equation}
+Indeed on $M_0^{3/4}\le x\le M_0$ subtract the trivial bound
+$\pi_\ell(\sqrt{M_0})\le\sqrt{M_0}$ from \eqref{eq:FordLuca}.
+Since $M_0^{1/4}/(2^J\log M_0)\to\infty$, the difference is at least
+$(c_2/2)x/(2^\ell\log x)$. Partial summation against the decreasing
+function $(\log x)/x$ yields \eqref{eq:levels}.
+
+Fix $t$ and hence $u$. For each prime in \eqref{eq:levels} the
+surviving $h$ occupy at most $(q-1)/2^\ell$ residue classes. Here we sieve only the negative sign.
+For $q\nmid u$ this follows from \eqref{eq:cyclic} by the invertible
+affine change $h\mapsto uh-1$. For $q\mid u$ there are no survivors,
+as $-1$ has order two and the subgroup in \eqref{eq:cyclic} has odd
+order. In the nonempty case, writing $\nu_q$ for the number of classes
+occupied, we obtain
+\[
+                  \sum_q\frac{\log q}{\nu_q}
+                    \gg J\log M_0\gg b_0 AL .
+\]
+Choose $c$ small enough in terms of $b_0$ that this exceeds
+$2\log((2d^4+1)e^E)$ for large $n$. Lemma~\ref{lem:Gallagher} gives
+at most $O(M_0)$ surviving $h$, since $\sum_{q\le M_0}\log q=O(M_0)$.
+Summing \eqref{eq:pointwiseall} over these primes and at most $2d^4$
+choices of $t$, the normalized mass is at most
+\[
+                   s^{O(1)}\exp((b_0-2\kappa)A)=o(1)
+\]
+by taking $\eta_0$ sufficiently small, since $A\ge Y/\eta_0$.
+In fact the last estimate is $O(s^{-10})$ by decreasing $\eta_0$,
+since $b_0<\kappa$ and all polynomial costs are absolute.
+The other two contributions, from \eqref{eq:primeall} and
+Lemma~\ref{lem:actions}, are smaller than any fixed inverse power
+of $s$. Together with Lemma~\ref{lem:mass} this proves
+Theorem~\ref{thm:all}.
+\hfill$\square$
+
+\section{The positive sign and the fourth coefficient}\label{sec:positive}
+
+Fix $D$ as in Theorem~\ref{thm:thin} and use \eqref{eq:T}.
+We refine \cite[Corollary 4.5 and Lemma 6.1]{PM} by retaining the
+geometric mean of the auxiliary heights. We need one term beyond
+the fourth both to evaluate the saving at the upper limit for $p$
+and to pass to a nearby order.
+
+Consider a retained positive-sign ideal above $p\le X=\mathcal X_m^+(n)$.
+Thus $\log p\sim s$. Write
+\[
+ Z=(\log p)/m,\quad V=\log Z,\quad
+ y=\lambda Z\exp(-1/V),\quad l=\log y,\quad k=\pi(y).
+\]
+Choose $k-1$ of these $k$ primes by the positive-sign construction
+in Section~\ref{sec:local}. Write $A=A_0$, $t=1/V$,
+$b=kV/(\lambda Z)$ and $M_y=k^{-1}\sum_{q\le y,\ q\ {\rm prime}}\log\log q$.
+The prime number theorem with its classical error gives
+\begin{equation}\label{eq:primechoice}
+ k/y=l^{-1}+l^{-2}+2l^{-3}+6l^{-4}+24l^{-5}+O(l^{-6}).
+\end{equation}
+By partial summation $k(\log l-M_y)=\int_2^y\pi(u)/(u\log u)\,du$.
+Successive integrations by parts give the integral divided by $y$ as
+$l^{-2}+3l^{-3}+11l^{-4}+50l^{-5}+O(l^{-6})$. Indeed the coefficient
+of $l^{-j-1}$ is $j!\sum_{i=1}^j1/i$ for $1\le j\le4$.
+Dividing by \eqref{eq:primechoice} gives
+\begin{equation}\label{eq:mean}
+ \log l-M_y=l^{-1}+2l^{-2}+7l^{-3}+33l^{-4}+O(l^{-5}).
+\end{equation}
+
+In \eqref{eq:yu} take $x_1=\theta$, $B=n$ and enlarge $U/\iota$
+to $p$. The first term dominates as
+$k\log((\log p)/k)=o(s)$. Omitting one prime from the product
+of all $k$ heights costs at most $1/\log 2$.
+Apart from $pH$ the prefactors cost at most $s^{O_D(1)}$.
+Since $7e\lambda=e^{-1}$, the saving in the exponent, in units
+of $\lambda Z/V$, is $D(t)+O(1/p)$, where
+\[
+ D(t)=b(1-\log b+\log V-M_y).
+\]
+To expand this expression set $u=1/l$ and $P(u)=1+u+2u^2+6u^3+24u^4$.
+Then $l=V-(A-1)-t$ and $b=e^{-t}Vu(P(u)+O(u^5))$. Consequently
+\begin{align*}
+ D(t)&=e^{-t}Vu P(u)
+  \big(1+t-\log P(u)+u+2u^2+7u^3+33u^4\big)+O(t^5)\\
+ &=1+At+(A^2+2)t^2+K_0't^3+Et^4+O(t^5),\\
+ E&=A^4+\tfrac{23}2A^2+\tfrac{27}2A+\tfrac{509}{24}.
+\end{align*}
+Let $D_-$ be this polynomial through degree four with $E$ replaced
+by $E-1$. It bounds the saving from below for large $V$, including
+the error from $(p-1)/(p-2)$. Thus
+\begin{equation}\label{eq:D0}
+ a_\fp\le s^{O_D(1)}pH\exp(-D_0(Z)),\qquad
+ D_0(Z)=\frac{\lambda Z}{V}D_-(1/V).
+\end{equation}
+Since $D_0'(Z)=O(1/\log Z)$, the function
+$p\exp(-D_0((\log p)/m))$ increases for large $Z$.
+
+\axis{Evaluation at the cutoff}
+Put $T_0=1/V_m$, $r=r_m$ and, for $0\le\rho\le1$, set
+\[
+ F=1+(A+r)T_0+C_mT_0^2+K_mT_0^3+\rho T_0^4,\qquad
+ X=n\exp(\lambda z_m T_0 F/2).
+\]
+The direct estimate uses $\rho=1$. Write $Z_X=(\log X)/m$,
+$q=Z_X/z_m=1+rT_0F$ and $U=1+T_0\log q$, so $\log Z_X=V_m U$.
+Expanding $U^{-1}$ and collecting coefficients gives
+\begin{align*}
+ \frac qU D_-(T_0/U)-F&=(E_m-1-\rho)T_0^4+O(T_0^5),\\
+ E_m&=E+r(4A^3-6A^2+16A-1)+r^2(6A^2-10A+8)\\
+ &\hspace{2em}{}+r^3(4A-13/3)+r^4 .
+\end{align*}
+For instance $q/U=q-T_0q\log q+T_0^2q(\log q)^2+O(T_0^6)$.
+Both this factor and the argument $T_0/U$ affect the fourth coefficient.
+All errors are uniform for $0<r\le\lambda/2$. Since $A>4$,
+$E_m\ge E>2$, whence
+\begin{equation}\label{eq:margin}
+ D_0(Z_X)-2\log(X/n)
+   =\frac{\lambda z_m}{V_m^5}\big(E_m-1-\rho+O(1/V_m)\big)
+   \gg z_m/V_m^5 .
+\end{equation}
+This gives $a_\fp\ll_D nH/(X/n)$, stronger than
+\eqref{eq:individual}. Together with Section~\ref{sec:box}
+this proves Theorem~\ref{thm:individual}, including the
+distinct-prime assertion by \eqref{eq:localcount} and
+$n/\ph(n)\ll Y$.
+
+There are $O_D(X/n)$ candidates in the positive progression
+\eqref{eq:sign}. By \eqref{eq:localcount} their relative mass is at most
+\[
+ s^{O_D(1)}\exp\big(2\log(X/n)-D_0(Z_X)\big)=o(1)
+\]
+using \eqref{eq:margin}. This disposes of the positive sign in
+Theorems~\ref{thm:thin} and~\ref{thm:conditional}.
+
+
+\subsection{A uniform prime-ideal calculation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+First take a base whose powers all generate $M$, and write $n$ for
+the order. Thus $d=m$, $v=n$. We prove the estimate with normalized
+error $O(s^{-10})$. Condition \eqref{eq:control} gives
+$m\ll Y^{1-\epsilon}$ and $m^2\ll Y^{1-\epsilon}$, the latter
+by Minkowski's discriminant bound $\log(2|\Delta_M|)\gg m$.
+In Lemma~\ref{lem:actions} take $T=t\le2m^4$ separately.
+The power used there still generates $M$. For either sign we have
+$O(m^8 X/n)$ candidate primes, $X=\mathcal X_1^+(n)$, and
+$\log p\sim s$ throughout.
+
+We need a prime number theorem uniform on $\sqrt s\le x\le 2s$.
+Let $\pi_M^{(1)}$ count prime ideals of degree one above rational
+primes unramified in $M$. For every fixed $B>0$,
+\begin{equation}\label{eq:pit}
+     \pi_M^{(1)}(x)=\operatorname{Li}(x)
+                        +O_{\epsilon,A,B}(xY^{-B}).
+\end{equation}
+For $M=\Q$ this is classical. Otherwise apply Thorner and Zaman
+\cite[Theorem 1.1]{TZ} to the identity extension $M/M$, as in
+\cite[Lemma 7.2]{PM}. With $Q_M=|\Delta_M|m^m$, the error relative
+to the main term, including a possible exceptional-zero term in
+that main term, is
+\[
+ \ll \exp(-c\log x/\log Q_M)+\exp(-c\sqrt{(\log x)/m})
+\]
+for $x\ge Q_M^{C}$ and absolute $c,C>0$. Here
+$\log Q_M=O(Y^{1-\epsilon}\log Y)$, so this applies with error
+smaller than every fixed negative power of $Y$.
+If a real exceptional zero $\beta$ has
+$1-\beta\le(16c_M\log|\Delta_M|)^{-1}$, Stark's argument
+\cite[proof of Theorem 1$'$, (26), p.~148]{Stark}
+gives a quadratic subfield $E\subseteq M$ with $\zeta_E(\beta)=0$.
+This is a zero of the quadratic Dirichlet $L$-function of conductor
+$|\Delta_E|$. Siegel's theorem \cite{Siegel} gives
+$1-\beta\gg_A|\Delta_E|^{-1/(2A)}\ge Y^{-1/2}$
+with an ineffective constant. Outside that range
+$1-\beta\gg Y^{-1+\epsilon}$. In either case
+$\operatorname{Li}(x^\beta)$ is absorbed by the error
+in \eqref{eq:pit}. Higher residue degrees and primes over
+ramified rational primes cost $O(m\sqrt x+m\log|\Delta_M|)$.
+This proves \eqref{eq:pit}.
+
+For an ideal $\fl$ counted here with norm $\sqrt s<\ell\le 2s$,
+use \cite[Lemma 5.2]{PM} or the Minkowski argument in
+Lemma~\ref{lem:cyclicshort} to choose $z\in\OO_M$ with
+\[
+ (z)=\fl\fb,\qquad \N\fb\le C_M^m,\qquad
+ C_M^{1-m}\ell^{1/m}\le|\rho z|\le C_M\ell^{1/m},
+ \qquad C_M=2|\Delta_M|^{1/(2m)}
+\]
+for every embedding $\rho$. The lower bound follows by taking
+norms. We have $m^2\log C_M=O(Y^{1-\epsilon})$, in particular
+$C_M^m<\sqrt s$. Put $b=\N\fb$. As $b\OO_M\subseteq\fb$,
+the only positive valuation of $z/b$ is one at $\fl$.
+Every archimedean modulus of $z/b$ exceeds one because
+$m(2m-1)\log C_M<\log\ell$. Computing the height on the inverse
+therefore gives exactly
+\[
+                         m h(z/b)=\log\ell .
+\]
+The valuation matrix on the selected ideals is the identity.
+All elements are units above $p$.
+
+For the positive sign use these elements for $\sqrt s<\ell\le y$
+with $Z=\log p$, $V=\log Z$ and $y=\lambda Z\exp(-1/V)$.
+Use all eligible ideals, counting different ideals over the same
+prime separately. Their number $k$ and the mean of $\log\log\ell$
+satisfy \eqref{eq:primechoice}--\eqref{eq:mean} by
+\eqref{eq:pit} and the same partial summation, since the lower
+endpoint costs $O(\sqrt s\log Y)$ in the sum. Drop one element
+to retain independence with the prescribed base power.
+In \eqref{eq:yu} the degree $m$ is cancelled in $k-1$ factors
+by the exact heights, and the remaining factor $m$ is harmless.
+Thus \eqref{eq:D0}--\eqref{eq:margin} apply with subscript one
+and at most polynomial costs in $s$.
+
+For the negative sign take $F=M$ with the involution from
+Lemma~\ref{lem:actions}. Use one representative from each orbit
+on the ideals with $s<\ell\le2s$. No such ideal is fixed, since
+its completion is $\Q_\ell$. The elements $z/\tau z$ have
+independent square classes by their valuations on the representatives,
+and $m h(z/\tau z)\le\log\ell+m\log C_M\le(1+o(1))Y$.
+Indeed both projective coordinates $[z:\tau z]$ are integral
+and at every embedding their maximum modulus is at most
+$C_M\ell^{1/m}$. There are $(1/2+o(1))s/Y$ orbits. Use
+$k=\floor{3\lambda s/(2Y)}$ in Section~\ref{sec:local}.
+Here $J=M$, so the degree is at most $m$, $U=p^2$ and
+$U/\iota\ll m^2 p$. The base of the $k$th power in
+\eqref{eq:yu} is at most $(1+o(1))3/(4e)$, giving
+$a_\fp\le s^{O(1)}pH\exp(-3\lambda s/(2Y))$.
+Indeed $k\log((2\log p)/k)=o(s)$, and the extraction exponent
+is absorbed by $2^{-j}(s+j)\ll s$. This is stronger than
+needed since $2\log(X/n)\sim\lambda s/Y$.
+Together with \eqref{eq:localcount}, the candidate count and the
+discard in Lemma~\ref{lem:actions}, both signs give the claimed
+$O(s^{-10})$ error.
+
+Finally take arbitrary ambient degree. Apply \eqref{eq:transfer}
+with $s=\log v$, discarding $J>\exp(s/Y^6)$ using \eqref{eq:tail}.
+For every remaining $L\ge v\exp(-2s/Y^6)$, the same field $M$
+satisfies \eqref{eq:control} at $L$ with $\epsilon/2$ and $2A$.
+Since $s/Y^6+\log w=o(s/Y^5)$, the comparison in the proof of
+Theorem~\ref{thm:lift} gives $\mathcal X_1(v)\le\mathcal X_1^+(L)$.
+The bound just proved at $L$ absorbs $mw\le 2m^3$, including
+the nonprimitive error of Lemma~\ref{lem:mass}. Use
+Lemma~\ref{lem:twistmass} and \eqref{eq:Z} to conclude.
+\end{proof}
+
+\subsection{A relative degree in the cutoff}
+
+When a fixed subfield detects inversion, the cutoff needs only
+the relative degree, with no discriminant condition on $M$.
+
+\begin{proposition}[Relative degree]\label{prop:relative}
+Fix a number field $E$ and $\delta>0$. Suppose $E\subseteq M$
+and $b=[M:E]$ is odd. With $x=v$ as in Theorem~\ref{thm:lift},
+uniformly with no bound on $d$ and
+\begin{equation}\label{eq:relrange}
+              b\le c_\delta\,\frac{s}{(Y\log Y)^2}
+\end{equation}
+for a sufficiently small $c_\delta>0$, one has
+$W_n(p\le X_b(v;C_b-\delta))=o(\ph(n)H)$ at every large $v$.
+The complementary assertion of Theorem~\ref{thm:lift} holds at
+this cutoff. With $x=n$, the conclusion of
+Corollary~\ref{cor:original}, part 2, holds without exceptions
+on replacing $m$ by $b$ throughout that part and $m\le D$ by
+\eqref{eq:relrange} with a smaller constant. Here only the
+third-term assertion of that part is intended.
+
+More generally, the oddness assumption may be replaced by the
+absence of an $E$-automorphism of $M$ taking some positive power
+of $\alpha$ in $M$ to its inverse.
+\end{proposition}
+
+For instance if $M$ has odd degree $b$ over $\Q(i)$, this gives
+$X_b$ in place of $X_{2b}$, even when inversion occurs. Taking
+$E=\Q$ covers every odd $m$ in the stated range.
+For bases without inverse conjugacy, \cite[Theorem A.1, p.~51]{PM}
+reaches a wider range of ambient degrees at a smaller leading
+coefficient. Here only the relative degree is restricted.
+
+\begin{proof}
+First take a base all of whose powers generate $M$ and write $n$
+for the order. Put $f_0=[E:\Q]$, $z=s/b$, $V=\log z$ and
+$X=X_b(n;C_b-\delta)$. In this direct step allow any fixed
+constant in \eqref{eq:relrange}. Then
+$z/V^3\gg Y^2/\log Y$ by monotonicity of $z/(\log z)^3$.
+Here we retain a fixed loss in the third coefficient to allow the
+wider degree range.
+We give the extension of Lemma~\ref{lem:actions}
+following \cite[Lemmas A.3--A.8]{PM}. Here $m=f_0 b=o(s/(Y\log Y))$,
+so the normal closure still has degree $n^{o(1)}$. In the residue
+count of Lemma~\ref{lem:actions}, $g_q\le s$, so $q^a/g_q\le s^{3/4}$ implies
+$q^a\le s^{7/4}$ and the same triple count costs $\exp(o(s))$.
+For the remaining factors $\log g_q\le(4/7)\log(q^a)$.
+There are at most $n^{4/7+o(1)}$ residues $r$.
+
+Take a Frobenius lift $\sigma$ as before. If the first three
+iterates $\alpha,\sigma\alpha,\sigma^2\alpha$ are independent
+modulo torsion, pigeonhole a nonzero relation on $1,r,r^2$
+modulo $n$ with coefficients bounded by $\ceil{n^{1/3}}$.
+The corresponding product of iterates minus one is nonzero,
+has height $O(n^{1/3}H+1)$ and vanishes to order at least $A$
+by the same lifting argument. Grouping by the residue and the two
+conjugates costs total weight at most $n^{19/21+o(1)}H$.
+Otherwise the rational span modulo torsion of the entire orbit
+has dimension at most two, by translating the first dependence.
+The induced finite-order linear map has order dividing $12$,
+since the only cyclotomic polynomials of degree at most two have
+indices $1,2,3,4,6$. Thus $\sigma^{12}\alpha/\alpha$ has torsion
+order $j\le2m^4$. Reduction gives $n\mid j(r^{12}-1)$, allowing
+at most $\sum_{j\le2m^4}2j\,12^{\omega(n)}=n^{o(1)}$ residues.
+The two-variable argument now applies to these residues.
+The ramified estimate is unchanged. This proves the two actions
+with $T=t\le2m^4$ and the stated larger discard.
+All powers still generate $M$.
+There are $O(m^8X/n)$ candidates and $\log p\sim s$.
+
+For the positive sign apply the ideal construction in the proof
+of Theorem~\ref{thm:field} in $E$, now with $Z=(\log p)/b$
+and $\sqrt Z<\ell\le \lambda Z\exp(-1/\log Z)$.
+As $\sqrt Z\to\infty$ and $E$ is fixed, all height and
+unramifiedness conditions above hold. Each height is
+$(\log\ell)/f_0$. Thus in \eqref{eq:yu} the degree $m$ of
+$M$ becomes $b$ except for the polynomial cost of the base. Equations~\eqref{eq:primechoice}--\eqref{eq:mean}
+apply by the fixed-field prime
+ideal theorem. At the present $X$, expansion through $V^{-2}$
+in the parenthesis gives $D_0((\log X)/b)-2\log(X/n)
+=(\delta+O_\delta(1/V))\lambda z/V^3$. This is uniform in
+$r_b\le\lambda/2$, and
+$k\log((\log p)/k)\ll(z/V)(\log b+\log V)=o(s)$.
+As $Y=o(z/V^3)$, even after the candidate count the relative
+weight is $\ll\exp(-c'_\delta z/V^3)$ with $c'_\delta>0$.
+
+For the negative sign, the involution $\tau$ of $M$ cannot fix
+$E$ pointwise by the hypothesis. Indeed such an involution
+would force $[M:E]$ even by the fixed field theorem.
+The $\tau$-stable field $F=E\tau(E)\subseteq M$ lies in the
+normal closure of $E$, so only finitely many $F$ occur.
+Since $\tau$ fixes the chosen prime and acts nontrivially on $F$,
+the completion of $F$ is the same unramified quadratic field
+as that of $M$.
+
+Take one degree-one ideal per orbit in $F$ with norm in
+$[z,2z]$. As $z\to\infty$, the thresholds in Theorem~\ref{thm:field}
+hold for all these $F$. This gives $(1/2+o(1))z/V$ independent
+classes with $fh(y)\le V+O_E(1)$, $f=[F:\Q]\ge f_0$.
+Here $J=MF=M$.
+Use $k=\floor{3\lambda z/(2V)}$ in \eqref{eq:yu}. The base of
+the $k$th power is at most $(1+o(1))3f_0/(4ef)$ because the
+generated degree is at most $m$ and $\log U\sim2s$.
+This saves at least $3\lambda z/(2V)$ in the exponent before
+polynomial costs, whereas $2\log(X/n)\sim\lambda z/V$.
+This proves the direct estimate, also for $Z_n$ since
+$n\ge2^{m+1}$ and the nonprimitive estimate in the proof of
+Lemma~\ref{lem:mass} still applies.
+
+For the descent, put $s=\log v$. The automorphism hypothesis
+persists for $\theta$ in \eqref{eq:transfer}, since some power
+of $\theta$ is a positive power of $\alpha$. In \eqref{eq:moment}
+use $\sigma=(\log Y)/(2Y)$ instead. The same geometric sum gives
+\[
+       \log\mathbb E J^\sigma\ll
+          \sigma\sum_{\ell\mid a,\ \ell\ {\rm prime}}
+                    \frac{\log\ell}{\ell^{1-\sigma}}=o(Y).
+\]
+Indeed the terms up to $s^{3/2}$ cost
+$O(Y^{3/4}\log Y)$ by Mertens' estimate, and the rest cost
+$O(\sigma s/(s^{3/2})^{1-\sigma})$. The contribution from
+$\log J>40Y^2/\log Y$ is therefore
+$O(m^7s^{-20+o(1)})=o(1)$. Otherwise
+$L\ge v\exp(-41Y^2/\log Y)$. At $v$, \eqref{eq:relrange} gives
+\[
+         z_b/V_b^3\ge (1+o(1))\frac{Y^2}{8c_\delta\log Y}.
+\]
+Hence the margin $\delta\lambda z_b/(4V_b^3)$ pays for the
+change in order on comparing to $X_b(L;C_b-\delta/2)$,
+for $c_\delta$ small enough. For $L\ge v$ monotonicity suffices.
+The direct estimate at $L$ with twice the degree constant absorbs
+$mw$ in \eqref{eq:transfer}. Apply Section~\ref{sec:descent} for
+the complementary and original-order comparisons, shrinking
+$c_\delta$ for the halved margin. The starting order in the
+latter case may depend on $E,\delta,\mathcal L$.
+\end{proof}
+
+\section{Small quadratic nonresidues}\label{sec:small}
+
+We give the bounds needed in the negative case under information on
+$b(p)$. The following function records the height cost of the
+auxiliaries, in units of $Y$,
+\[
+ L(a)=
+ \begin{cases}
+     \tfrac12+\tfrac a4,&1<a\le2,\\
+     a/2,&a\ge2 .
+ \end{cases}
+\]
+Here $a$ describes an upper bound $s^a$ for the least nonresidue.
+For $a<2$, allowing both integer coordinates of a quadratic element to
+vary gives a strict saving over height $Y$.
+
+\begin{lemma}\label{lem:small}
+Fix $a>1$ and $\eps>0$. At every retained negative-sign ideal with
+$p\le \mathcal X_m^+(n)$ and $b(p)\le s^a$, for all sufficiently large $n$ in
+terms of $D,a,\eps$ we have
+\begin{equation}\label{eq:small}
+     a_\fp\le pH\exp\left(-\left(\frac{1}{L(a)}-\eps\right)
+                                      \frac{\lambda s}{mY}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a small $\sigma>0$ and put $A=a+\sigma$, $R_0=10s^{\max(1,A/2)}$.
+Let $\mathcal Q$ be the primes in $[R_0,2R_0]$ and call a positive
+squarefree integer $\ell\le s^A$ good if $(\ell/q)=1$ for at least
+$|\mathcal Q|/4$ of these primes. In the following symbol sums the
+denominator is odd and we use the Jacobi symbol, with zero allowed.
+
+\axis{Choice of a good radicand}
+There are $O_{A,\xi}(s^\xi)$ exceptions to goodness for every fixed
+$\xi>0$. Indeed at an exception the symbol sum over $\mathcal Q$ has
+absolute value at least $|\mathcal Q|/3$ for large $n$, since at most
+$O_A(1)$ terms vanish. Squaring and dropping the diagonal gives
+\[
+      \left|\sum_{\substack{q,q'\in\mathcal Q\\q<q'}}
+                     \leg{\ell}{qq'}\right|\gg|\mathcal Q|^2.
+\]
+The quadratic large sieve of Heath-Brown \cite[Theorem 1]{HB} gives
+\[
+ \sideset{}{^*}\sum_{r\le R_1}
+        \left|\sideset{}{^*}\sum_{t\le R_2}b_t\leg rt\right|^2
+    \ll_\varepsilon (R_1 R_2)^\varepsilon(R_1+R_2)
+                  \sideset{}{^*}\sum_{t\le R_2}|b_t|^2
+\]
+for $R_1,R_2\ge2$, with stars restricting to positive odd squarefree
+integers. We use its dual form as in \cite[Lemma 8.1]{PM}. Take
+$R_1=s^A$, $R_2=4R_0^2$ and coefficients supported on the products
+$qq'$ with $q<q'$. The sum of the squares of the preceding symbol sums
+over odd squarefree $\ell$ is
+$\ll_{A,\xi}s^{\xi/2}(s^A+R_0^2)|\mathcal Q|^2$, choosing the sieve
+exponent sufficiently small. For $\ell=2\ell'$ use $\ell'$ odd with
+the coefficients multiplied by $(2/qq')$. Since
+$|\mathcal Q|\gg R_0/\log R_0$ and $s^A\le R_0^2$, division by
+$|\mathcal Q|^4$ proves the assertion.
+
+The least nonresidue $b(p)$ is prime by multiplicativity. Choose a prime
+$r\le s^\sigma$ different from $b(p)$ such that $r$ and $b(p)r$ are both
+good, possible by the preceding estimate with $\xi=\sigma/2$ and the
+prime number theorem. One of the two, say $\ell$, is a nonresidue modulo
+$p$. Thus $F=\Q(\sqrt{\ell})$ has the required unramified quadratic
+completion at $p$ and many split primes $q\in\mathcal Q$. Write $\tau$
+for conjugation.
+
+\axis{Short vectors}
+For each of these split primes construct
+\[
+     z_q=u_q+v_q\sqrt\ell,\qquad y_q=z_q/\tau(z_q),\qquad
+     D_q=|u_q^2-\ell v_q^2|
+\]
+with $q\mid D_q$ and $0<D_q<q^2$. If $A\ge2$, take $v_q=1$ and
+$u_q$ a centered square root of $\ell$ modulo $q$. Then
+$D_q\le q^2/4+s^A<q^2$ and
+$\log(|u_q|+\sqrt\ell)\le (A/2)Y+O(1)$.
+
+For $A<2$ take a root $w$ of $\ell$ modulo $q$ and put
+$J_0=\floor{s^{1/2-A/4}}$. Among $0,w,\ldots,J_0w$ modulo $q$ two
+residues lie in the same one of $J_0$ equal subintervals of $[0,q)$.
+Taking their difference with positive index difference gives
+\[
+    1\le v_q\le J_0,\qquad |u_q|\le q/J_0,\qquad
+                    u_q\equiv wv_q\pmod q .
+\]
+Thus $|u_q|+v_q\sqrt\ell\ll s^{1/2+A/4}$ and
+$D_q\ll s^{1+A/2}<q^2$ for large $n$. In both cases $D_q$ is nonzero
+since $\ell$ is nonsquare, and the projective coordinates
+$[z_q:\tau(z_q)]$ give
+\[
+                         h(y_q)\le L(A)Y+O(1).
+\]
+
+Exactly one prime over $q$ divides $z_q$, with valuation one. At that
+prime $y_q$ also has valuation one. For a smaller selected prime $q'$,
+the integer $D_{q'}/q'$ is smaller than $q'$, hence $q\nmid D_{q'}$.
+The largest prime in any nonempty product of distinct $y_q$ therefore
+detects a nonsquare, as in \cite[Lemma 8.4]{PM}. We have independence
+modulo squares, and $\tau(y_q)=y_q^{-1}$. All are units at $p$ since
+$D_q<p$.
+
+\axis{The local estimate}
+Take $k=\floor{\lambda s/(mL(A)Y)}$. The supply $|\mathcal Q|/4$
+is sufficient for Section~\ref{sec:local}. When $A\le2$ it is
+asymptotic to $(10/4)s/Y$, while $\lambda/(mL(A))<1$.
+When $A>2$ it is larger still. The generated degree is at most $2m$,
+$U=p^2$ and $U/\iota$ in \eqref{eq:yu} is at most a constant times
+$p$ by the norm argument of Section~\ref{sec:local}. In the enlarged maximum the first term dominates since
+$k\log((2\log p)/k)=o(s)$. Thus
+\[
+  a_\fp\le s^{O_D(1)}pH
+     \left(7e\frac{p-1}{p-2}
+      \frac{2mk(L(A)Y+O(1))}{2\log p}\right)^k .
+\]
+The polynomial cost follows from \eqref{eq:extraction} and the
+boundedness of $2^{-j}j$. The base is at most $e^{-1}(1+o(1))$ and
+$Y=o(k)$. First take the parameter $\sigma$ so small that
+$1/L(A)>1/L(a)-\eps/2$, then take $n$ sufficiently large. This proves
+\eqref{eq:small}.
+\end{proof}
+
+\section{Counting primes along one progression}\label{sec:oneorder}
+
+Let $X$ be $\mathcal X_m^+(n)$ or the smaller cutoff of
+Theorem~\ref{thm:conditional}. Write
+\[
+      B_0=\frac{\lambda s}{mY},\qquad
+      Q_0=\ceil{(T+1)X/n},\qquad \log Q_0=(c_1+o(1))B_0 ,
+\]
+where $c_1=1/2$ at $\mathcal X_m^+(n)$. A retained negative-sign prime satisfies
+$p=uh-1$ with $1\le h\le Q_0$ and $u=n/\gcd(n,T)$.
+
+\begin{lemma}\label{lem:progression}
+For fixed $a>1$, the number of primes $p\le X$ in this progression with
+$b(p)>s^a$ is at most
+\[
+                 Q_0^{\beta(a)+o(1)},\qquad
+                 \beta(a)=\frac{a}{2a-1}.
+\]
+\end{lemma}
+\begin{proof}
+Select the primes $q$ in $[s^a/2,s^a]$ not dividing $u$. Their number
+$K_0$ is $\gg_a s^a/Y$, since $\omega(u)\ll s/Y$.
+At each prime being counted, $(q/p)=1$ for every selected $q$.
+After fixing $p$ modulo four, quadratic reciprocity supplies signs
+$\epsilon_q$ with
+\[
+                   \sum_q\epsilon_q\leg{uh-1}q=K_0 .
+\]
+Raise the sum to the power $2l$ and sum over all integers
+$1\le h\le Q_0$. Tuples with square product contribute at most
+$Q_0(2l)^l K_0^l$, by pairing the positions. For a tuple with nonsquare
+product $b$, the Jacobi character modulo $b$ is nonprincipal. Since
+$\gcd(u,b)=1$, its sum along $uh-1$ is a constant of modulus one times
+its sum over an interval of integers. The Pólya--Vinogradov inequality
+bounds this by $O(\sqrt b\log b)$, also for imprimitive characters.
+Indeed, if $b=dr^2$ with $d>1$ squarefree, remove the coprimality
+condition with $r$ by inclusion-exclusion. Each nonzero term reduces to
+the primitive interval bound $O(\sqrt d\log d)$ for $(\cdot/d)$ by a
+change of variable, and the number of terms is at most $r$.
+Here $b\le s^{2al}$. Dividing by $K_0^{2l}$
+and allowing both classes modulo four gives the bound
+\[
+                 \ll Q_0(2l/K_0)^l+s^{al}l\log s .
+\]
+Take $l=\floor{\log Q_0/((2a-1)Y)}$. Then
+$\log(K_0/(2l))\ge(a-1+o(1))Y$, giving the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:pointwise}
+Fix $\nu\ge2$. Take $X=\mathcal X_m^+(n)$ if $\nu<\nu_*$,
+or the smaller cutoff of Theorem~\ref{thm:conditional} for any
+$\nu\ge2$ with $c_1$ in its stated range. At every order the mass up
+to $X$ from retained negative-sign ideals with $b(p)\le s^\nu$ is
+$o_{D,\nu,c_1}(\ph(n)H)$. This estimate does not assume \eqref{eq:nr}.
+\end{proposition}
+\begin{proof}
+For $b(p)\le s^{3/2}$ apply Lemma~\ref{lem:small} with $a=3/2$,
+count all $Q_0$ candidates and use \eqref{eq:localcount}. After
+division by $\ph(n)H$ the resulting bound is
+\[
+           s^{O_D(1)}\exp\big((2c_1-8/7+\eps+o(1))B_0\big)=o(1)
+\]
+for small enough $\eps$. On a range $s^a<b(p)\le s^{a'}$ with
+$3/2\le a<a'\le\nu$, apply Lemma~\ref{lem:progression} at $a$ and
+Lemma~\ref{lem:small} at $a'$. The normalized bound becomes
+\[
+      s^{O_D(1)}
+      \exp\big((c_1(1+\beta(a))-1/L(a')+\eps+o(1))B_0\big).
+\]
+On the compact interval $[3/2,\nu]$ we have
+$c_1(1+\beta(a))<1/L(a)$. Indeed for $a\le2$ use $\beta(a)<1$ and
+$L(a)\le1$. For $a\ge2$ the condition reads
+\[
+              c_1<\frac{2(2a-1)}{a(3a-1)} .
+\]
+The right side decreases for $a\ge2$ and equals $1/2$ precisely at
+$a=(9+\sqrt{33})/6$ in that range. A sufficiently fine fixed partition
+therefore gives a strict uniform margin for consecutive endpoints $a,a'$.
+Taking $\eps$ smaller than half this margin proves the claim after
+summation.
+\end{proof}
+
+Under \eqref{eq:nr}, the uniform relation $\log p\sim s$ gives
+$b(p)\le s^{\nu+o(1)}$ throughout the retained range. Increasing $\nu$
+slightly preserves the strict inequalities in the proposition.
+Combining with Section~\ref{sec:positive} and
+Lemma~\ref{lem:actions} proves Theorem~\ref{thm:conditional}.
+\hfill$\square$
+
+\subsection{Orders with a suitable divisor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:divisor}]
+Consider first $d\le D$, $T=T_D$ and $u=n/\gcd(n,T)$.
+By the positive-sign estimate and Proposition~\ref{prop:pointwise},
+it suffices to bound the negative sign for $p=uh-1$ with $b(p)>s^\nu$.
+If $p\equiv3\bmod4$, the field $\Q(i)$ supplies independent classes
+of height $(1/2+o(1))Y$ by using the quotients of Gaussian primes by
+their conjugates above the primes $r\equiv1\bmod4$ in
+$[s\log s,2s\log s]$. They have distinct detecting valuations and
+are units at $p$. The local argument below applies to this field as well.
+We may thus assume $p\equiv1\bmod4$, excluding $4\mid u$.
+
+If $P(n)\nmid 2T$, there is now an odd prime $q\mid u$ satisfying
+\eqref{eq:test}. In the first case quadratic reciprocity gives
+$(q/p)=(p/q)=(-1/q)=-1$, contradicting the condition on $b(p)$.
+In the second case take the cyclic subfield of $\Q(\zeta_q)$ of
+degree $f=2^{v_2(q-1)}$. Since $p\equiv-1\bmod q$ and the subgroup
+fixing this field has odd order, Frobenius is an involution of
+order two. Choose $\kappa_0$ with $2C_*\kappa_0<1/4$.
+Lemma~\ref{lem:cyclicshort} gives more than $s$ independent
+classes with $fh(y)\le(3/2)Y$. This works even with $2\kappa_0$
+in the test.
+
+For either field take $k=\floor{4\lambda s/(3mY)}$ in
+Section~\ref{sec:local}. The generated degree is at most $mf$,
+$f=O(Y)$, $U=p^2$ and $U/\iota\ll_D f^2p$. The first entry in
+the enlarged maximum dominates since $k\log((2\log p)/k)=o(s)$.
+The remaining power in \eqref{eq:yu} has base at most
+\[
+      (1+o(1))\,7e\frac{mfk}{2s}\frac{3Y}{2f}
+                    \le e^{-1}(1+o(1)).
+\]
+All prefactors apart from $pH$ cost $s^{O_D(1)}$ as in
+Lemma~\ref{lem:small}. Summing over $O_D(\mathcal X_m^+(n)/n)$ candidates
+gives normalized mass at most
+$\exp((-1/3+o(1))\lambda s/(mY))$, as required.
+
+For arbitrary $d$, return to the notation of \eqref{eq:transfer}
+with $m\le D$. In the intervening range of its proof,
+$\log L\sim\log v$. Use any slightly larger admissible $\nu$ in
+the preceding argument and $2\kappa_0$ in place of $\kappa_0$.
+Every prime selected at $v$ therefore still qualifies at $L$
+if it divides $L$. The bounded-degree conclusion for $\theta$
+can fail to apply only if $P(v)$ divides $2T_D w J$, because
+$v=\gcd(v,w)J\gcd(a,L)$. Consequently
+\[
+       P(v)/\gcd(P(v),2T_D w)\ \mid\ J .
+\]
+The probability of this event is bounded by the reciprocal totient
+of the left side, by Lemma~\ref{lem:loss} if that side divides
+$a$, and is zero otherwise. It tends to zero if $P(v)\to\infty$, uniformly
+for $m\le D$. Use $Z_L(\theta)\ll_D1$ for this event in
+\eqref{eq:transfer}. The tail and the nonintervening orders are
+already covered in the proof of Theorem~\ref{thm:lift}.
+\end{proof}
+
+
+\section{Forcing quartic residues}\label{sec:quartic}
+
+We now prove Theorem~\ref{thm:thin}. Fix an even $m\le D$ and use the
+common $T$ from \eqref{eq:T}. Throughout the rest of this proof put
+\[
+ S=\log N,\qquad Y_0=\log S,\qquad \Lambda=\frac{Y_0}{\log2},
+ \qquad Q=\ceil{\max_{n\in[N,2N]}(T+1)\mathcal X_m^+(n)/n}.
+\]
+Thus $\log Q=(c_0+o(1))S/Y_0$ with $c_0=\lambda/(2m)$.
+By Lemma~\ref{lem:actions}, Section~\ref{sec:positive} and
+Proposition~\ref{prop:pointwise} at $\nu=11/5$, it suffices to handle
+negative-sign primes
+\begin{equation}\label{eq:admit1}
+ p=uh-1,\qquad u=n/\gcd(n,T),\qquad
+ h\le Q,\qquad p\ge N/T-1,\qquad b(p)>S^{11/5}.
+\end{equation}
+In particular every positive integer up to $S^{11/5}$ is a square
+modulo $p$.
+
+We will use Section~\ref{sec:local} in a convenient form. Suppose a
+field $F$ of degree $f\le4$ has a prime with unramified quadratic
+completion at $p$ and a global involution $\tau$ inducing Frobenius.
+If it has $\gg S$ independent square classes represented by local
+units $y$ with $\tau(y)=1/y$ and $h(y)\le L Y_0+O(1)$, for fixed
+$L>0$, then
+\begin{equation}\label{eq:quarticlocal}
+                   a_\fp\le nH Q^{\,1-4/(fL)+o(1)}.
+\end{equation}
+Indeed, take $k=\floor{2\lambda S/(mfLY_0)}$, $U=p^2$, degree at most
+$mf$ and $U/\iota\ll_D p$ in \eqref{eq:yu}. The $k$th power has
+base at most $(1+o(1))/e$ as in the proof of Lemma~\ref{lem:small}.
+The other factors apart from $pH$ cost $S^{O_D(1)}$, giving a saving
+of $Q^{-4/(fL)+o(1)}$ relative to $pH$.
+
+For $p\equiv3\bmod4$ take $F=\Q(i)$ and use one Gaussian prime $\rho$
+above each prime $r\equiv1\bmod4$ in $[S\log S,2S\log S]$. This gives
+$\gg S$ independent $y=\rho/\bar\rho$ of height $(1/2+o(1))Y_0$.
+Formula \eqref{eq:quarticlocal} with $L=2/3$ suffices to sum over all
+$Q$ choices at normalized cost $o(1)$. We may thus assume
+$p\equiv1\bmod4$.
+
+Fix $\eps\in(0,1/100)$ and set
+\[
+                 a_0=4/3+\eps,\qquad a_1=2+\eps .
+\]
+Here the symbols $a_0,a_1$ denote exponents for two ranges of primes.
+In either range we obtain a penalty for a prime failing a fourth-power
+condition. It is larger for the smaller range.
+
+\begin{proposition}\label{prop:fourth}
+For either $a\in\{a_0,a_1\}$ put $Z=S^a$. There is a set
+$\mathcal R_a$ of $\gg Z/\log Z$ primes $q\equiv1\bmod4$ in
+$[Z,2Z]$, depending only on $S,a$. For a prime $p\equiv1\bmod4$
+in \eqref{eq:admit1}, failure of
+\begin{equation}\label{eq:pass}
+                 p\in(\F_q^\times)^4 \quad
+                   \text{for every }q\in\mathcal R_a
+\end{equation}
+implies
+\begin{equation}\label{eq:betafour}
+             a_\fp\le nH Q^{-\beta_a+o(1)},\qquad
+             \beta_a=\frac1{1/2+a/8}-1 .
+\end{equation}
+In particular $\beta_{a_0}>1/2-\eps$ and $\beta_{a_1}>1/3-\eps$.
+\end{proposition}
+
+We first construct many independent classes in $\Q(\sqrt[4]q)$.
+We then handle the Gaussian prime factors of $q$, to reverse the
+arguments of the quartic symbol.
+
+\subsection{An additive large sieve}
+
+Here is the estimate needed for both constructions. For $l=1$ or 2,
+let $\xi_j\in(\R/\Z)^l$ have mutual Euclidean torus distance at least
+$1/R_0$, $R_0\ge1$. For $X\ge1$,
+\begin{equation}\label{eq:als}
+ \sum_{\substack{x\in\Z^l\\\|x\|_\infty\le X}}
+      \left|\sum_j c_j e^{2\pi i x\cdot\xi_j}\right|^2
+               \ll (X+R_0)^l\sum_j|c_j|^2 .
+\end{equation}
+Indeed, majorize the box indicator by
+$2^l\prod_\nu(1-|x_\nu|/B)_+$ with $B=\ceil{2X+2R_0}$.
+The Fourier sum in one coordinate is the Fej\'er kernel, bounded by
+$O(B/(1+B\|\xi\|)^2)$, where $\|\xi\|$ denotes distance to the
+nearest integer. For any fixed frequency divide the torus of
+differences into cubes of side $1/B$. Each contains $O(1)$ points
+by separation. Summing the product of the one-dimensional squared tails
+gives $O(B^l)$ for the sum of the absolute values of the transformed
+weights in each row. Expand the square and use
+$2|c_jc_k|\le |c_j|^2+|c_k|^2$ to obtain \eqref{eq:als}.
+
+\subsection{Short elements in a pure quartic field}
+
+Let $P$ denote the primes $q\equiv1\bmod4$ in $[Z,2Z]$. For a positive
+fraction of $P$ we shall construct $\gg S$ independent square classes
+represented by
+\[
+          y=\frac{x+v\gamma}{x-v\gamma},\qquad \gamma=\sqrt[4]q,
+          \qquad h(y)\le (1/2+a/8)Y_0+O(1).
+\]
+Put $L=1/2+a/8$, $U_0=10 S^L$, $V_0=S^{1-L}$. Let $\mathcal B$
+consist of the coprime integer pairs
+$U_0\le x\le2U_0,\ V_0\le v\le2V_0$. Their count $M_1$ is
+$(6/\pi^2+o(1))U_0V_0\asymp S$ by M\"obius inversion. For each
+pair and each $q$ the norm
+\[
+                  B_q(x,v)=x^4-qv^4
+\]
+is positive and has logarithm $(2+a/2)Y_0+O(1)$ uniformly, by the
+factor 10 in $U_0$. The projective coordinates give the height bound.
+
+Give equal weight to the choices in $P\times\mathcal B$. Recall
+$|P|\asymp Z/\log Z$. We show that for a positive fraction of the
+choices the integer $B_q(x,v)$ has a prime factor $r>S^{1+\eps}$
+of valuation exactly one.
+
+\axis{Small prime powers}
+Put $\theta_0=1/1000$. For $r^j\le S^{\theta_0}$, $r$ prime and
+$j\ge1$, all pairs contributing to divisibility have $r\nmid v$.
+A unit has at most eight fourth roots modulo $r^j$ by the unit group
+structure, including $r=2$. For fixed $v$ the permitted $x$ occupy
+at most eight classes. The fraction of pairs with $r^j\mid B_q$
+is therefore at most $40/r^j$ for large $S$, uniformly in $q$.
+Their contribution to the average logarithm is at most
+\[
+                  40\sum_{r^j\le S^{\theta_0}}\frac{\log r}{r^j}
+                           =(40\theta_0+o(1))Y_0 .
+\]
+
+For $j\ge2$, $r^j>S^{\theta_0}$, the contribution is $o(Y_0)$, even
+counting the entire logarithm of $B_q$ whenever any such power occurs.
+For each fixed pair the possible $q$ lie in at most one class modulo
+$r^j$. Their proportion is $O(Y_0(1/r^j+1/Z))$. We have
+$r\ll S^{1+a/4}$, $j=O(Y_0)$. The $1/Z$ term costs
+$O(Y_0^2 S^{1-3a/4})=o(1)$ since $a>4/3$. The sum of $r^{-j}$ in
+this range is $O(S^{-\theta_0/2})$. For $r>S^{\theta_0/2}$ sum
+the tails starting at $j=2$, and for smaller $r$ each tail starts
+below $S^{-\theta_0}$. The exceptional fraction is thus $o(1)$.
+
+\axis{The remaining small primes}
+For $S^{\theta_0}<r\le S^{1+\eps}$ write
+\[
+ m_r(b)=\#\{(x,v)\in\mathcal B:r\nmid v,\ x^4\equiv b v^4\bmod r\}.
+\]
+We have
+\begin{equation}\label{eq:mr}
+           \sum_{b\bmod r}m_r(b)^2
+                  \ll S^{o(1)}(M_1^2/r+M_1).
+\end{equation}
+Indeed the counted quadruples satisfy $xv'\equiv\omega x'v\bmod r$
+for one of at most four fourth roots of unity $\omega$, also when both
+products vanish modulo $r$. Both products are $O(M_1)$, giving
+$O(M_1^2/r+M_1)$ pairs of products for each $\omega$. Each positive
+integer so obtained has $S^{o(1)}$ factorizations by the divisor bound.
+
+The constant Fourier coefficient of $m_r$ is at most $M_1/r$.
+By \eqref{eq:mr} and Parseval, the sum of squares of the Fourier
+coefficients of $(\log r)m_r/M_1$ over all primes in a dyadic block
+$[A_1,2A_1]$ is
+\[
+                \ll S^{o(1)}(1/A_1+1/M_1).
+\]
+The nonconstant frequencies $j/r$ are distinct at spacing at least
+$1/(4A_1^2)$. Apply \eqref{eq:als} with $X=2Z$. Cauchy--Schwarz over
+$P$ bounds the average absolute nonconstant contribution of this
+block by
+\[
+           \ll S^{o(1)}\sqrt{(1+A_1^2/Z)(1/A_1+1/M_1)} .
+\]
+This is polynomially small uniformly over the blocks, since
+$A_1\gg S^{\theta_0}$, $A_1\le S^{1+\eps}$ and $a\ge4/3+\eps$.
+The sum of the constant terms is at most $(1+\eps+o(1))Y_0$.
+For each $q$, $m_r(q)$ counts precisely the pairs with $r\mid B_q$.
+
+The average contribution from primes $r>S^{1+\eps}$ of valuation
+exactly one is consequently at least
+\[
+                    (2+a/2-40\theta_0-1-\eps-o(1))Y_0 .
+\]
+This is a positive fraction of the total, which is uniformly $O(Y_0)$.
+Averaging again, a positive fraction of $q$ have $\gg S$ good pairs.
+
+\axis{Independent classes}
+Fix such a $q$. A prime $r$ as above differs from $q$ since $q>x$.
+Above it a prime ideal of norm $r$ divides $x+v\gamma$ to exponent
+one. It does not divide $x-v\gamma$, since $r\nmid 2xv$. For a
+different selected pair $(x',v')$, divisibility of $x'\pm v'\gamma$
+by the same ideal would give $r\mid xv'\pm x'v$ with a choice of
+sign. Its absolute value is at most $8U_0 V_0<r$ for large $S$.
+Positivity and coprimality therefore force identical pairs. Each
+selected ratio has an odd valuation at which all other ratios have
+valuation zero, proving independence modulo squares.
+
+If $q$ is a square but not a fourth power modulo $p\equiv1\bmod4$,
+both square roots in $\F_p$ are nonsquares. Lifting a root and
+adjoining its square root yields an unramified quadratic completion
+of $F=\Q(\gamma)$ with Frobenius induced by $\gamma\mapsto-\gamma$.
+All ratios are local units since the absolute norms of the projective
+coordinates are $O(S^{2+a/2})<p$. Applying \eqref{eq:quarticlocal}
+proves \eqref{eq:betafour} in this case.
+
+\subsection{Gaussian factors and reciprocity}
+
+Choose for each $q\in P$ a primary Gaussian prime $\pi_q$ of norm $q$.
+For all but $o(|P|)$ of them we construct $\gg S$ independent classes
+in $\Q(i,\sqrt{\pi_q})$ of the form
+\[
+                  y=\frac{w+\sqrt{\pi_q}}{w-\sqrt{\pi_q}},
+                  \qquad h(y)\le(1/2+\eps)Y_0+O(1).
+\]
+Put $R_0=10\max\{S\log S,\sqrt{2Z}\}$. For every rational prime
+$r\equiv1\bmod4$ in $[R_0,2R_0]$, choose one Gaussian prime $\rho$
+of norm $r$. Denote the set of choices by $\mathcal P$ and let
+$J=|\mathcal P|\asymp R_0/\log R_0\gg S$. We have $r\ne q$ for
+all large $S$.
+
+\axis{Split primes}
+Let $\chi_\rho$ be the quadratic character modulo $\rho$, extended
+by zero. Then
+\begin{equation}\label{eq:alsgauss}
+ \sum_{\substack{z\in\Z[i]\\|\Re z|,|\Im z|\le\sqrt{2Z}}}
+             \left|\sum_{\rho\in\mathcal P}\chi_\rho(z)\right|^2
+                          \ll (Z+R_0^2)J .
+\end{equation}
+Indeed expand each $\chi_\rho$ in the additive characters
+$\exp(2\pi i\Re(kz/\rho))$, $k\bmod\rho$. The zero-frequency
+coefficient vanishes and the sum of squared coefficients is at most
+one by Parseval. Frequencies correspond to the real and negative
+imaginary parts of $k/\rho$. For nonzero frequencies from different
+$\rho,\rho'$ their torus difference has length at least
+$1/|\rho\rho'|\ge1/(2R_0)$ since the primes are nonassociate.
+For frequencies with the same denominator the separation is larger.
+Apply \eqref{eq:als} in dimension two.
+
+If $\chi_\rho(\pi_q)=1$ for fewer than $J/4$ choices, the absolute
+inner sum at $\pi_q$ is at least $J/2$. Thus \eqref{eq:alsgauss}
+bounds the number of exceptions by
+$O((Z+R_0^2)/J)=O(R_0\log R_0)=o(|P|)$. Intersect the qualifying
+$q$ with the positive fraction in the preceding subsection to
+obtain $\mathcal R_a$.
+
+\axis{Independent classes}
+For each successful $\rho$, choose a Gaussian integer $w$ representing
+a root of $w^2\equiv\pi_q\bmod\rho$ with $|w|\le\sqrt{r/2}$, by taking
+the nearest point of the lattice $\rho\Z[i]$. In $F=\Q(i,\sqrt{\pi_q})$
+the nonzero norm
+\[
+          |\N_{F/\Q}(w+\sqrt{\pi_q})|=|w^2-\pi_q|^2
+                    \le (r/2+\sqrt{2Z})^2<r^2
+\]
+is divisible by $r$. Thus one ideal above $r$ divides $w+\sqrt{\pi_q}$
+with valuation one. It does not divide the conjugate over $\Q(i)$
+since $r\nmid2q$. For a smaller selected $r'$, its norm divided by
+$r'$ is less than $r'$, so $r$ divides neither coordinate of that
+ratio. Taking the largest prime in a product proves independence
+modulo squares. The coordinates give the stated height since
+$|w|+|\sqrt{\pi_q}|\ll\sqrt{R_0}$. Again the norm bound gives units
+at $p$.
+
+Choose a primary Gaussian prime $\varpi$ over $p$. If
+$(\pi_q/\varpi)_2=-1$, the completion of $F$ over $\varpi$ is
+unramified quadratic with Frobenius induced by fixing $i$ and
+negating $\sqrt{\pi_q}$. Estimate \eqref{eq:quarticlocal} with
+$f=4$ and $L=1/2+\eps$ is stronger than \eqref{eq:betafour}.
+
+\axis{Reversing the quartic symbol}
+For the primes under consideration $(q/p)=(p/q)=1$. The Gaussian
+quartic reciprocity law gives
+\[
+                      (q/p)_4(p/q)_4=(\pi_q/\varpi)_2 ,
+\]
+where the left side uses rational quartic symbols for quadratic
+residues. To check the signs, let $A=(\pi_q/\varpi)_4$ and
+$B=(\bar\pi_q/\varpi)_4$ with Gaussian symbols. The first rational
+symbol is $AB$. The second is $A\bar B$ by quartic reciprocity
+applied to $\varpi,\bar\varpi$ against $\pi_q$, since their reciprocity
+signs multiply to one. The product is $A^2$, as in the proof of
+Burde's law \cite[Theorem 6.9]{Mollin}. Thus failure of \eqref{eq:pass}
+entails either the pure quartic case or the Gaussian case. This
+proves Proposition~\ref{prop:fourth}.
+\hfill$\square$
+
+\section{Counting orders by their cofactors}\label{sec:many}
+
+Write $\mathcal R_j^*=\mathcal R_{a_j}$ for $j=0,1$.
+Given $1\le u\le2N$, call $h$ admissible if $p=uh-1$ is prime and
+satisfies the bounds in \eqref{eq:admit1} and $p\equiv1\bmod4$.
+This test on the integers $u,h$ is independent of $\alpha$. Say that
+$h$ passes level $j$ if \eqref{eq:pass} holds on $\mathcal R_j^*$.
+
+Our aim is to count $u$ admitting too many such cofactors. A longer
+tuple imposes more congruences on $u$, while a shorter tuple is cheaper
+to enumerate. We use three lengths,
+\[
+      t_*=4\ceil{\frac{(1+\eps)\Lambda}{4}},\qquad
+      t=\tfrac34t_*,\qquad t_1=\tfrac12t_*,
+      \qquad \gamma_0=\tfrac12-2\eps,\qquad
+      \gamma_1=\tfrac13-2\eps .
+\]
+Tuples are ordered and have distinct coordinates in $[1,Q]$ unless
+specified otherwise.
+
+\subsection{Two counts using the larger primes}
+
+For a fixed tuple of length $t_*$ the number of $u$ for which all
+its cofactors are admissible is at most $S^{O(1)}$. The same holds
+for a tuple of length $t_1$ if we require all cofactors to be admissible
+and to pass level 1.
+
+Indeed in the first case $u h_i-1$ is a nonzero square for every
+$q\in\mathcal R_1^*$ by ordinary reciprocity. In the second case
+it is a nonzero fourth power there. Omit primes dividing any $h_i$
+or $h_i-h_j$ for $i\ne j$. The sum of their logarithms is at most
+$O(t_*^2\log Q)=O(SY_0)=o(S^{a_1})$. For each remaining $q$ the
+numbers of permitted residue classes in the two cases are bounded by
+\[
+            q/2^{t_*}+O(t_*\sqrt q),\qquad
+            q/4^{t_1}+O(t_1\sqrt q),
+\]
+respectively. To see this, majorize the indicator of nonzero $k$th
+powers, $k=2$ or 4, by
+$k^{-1}\sum_{j=0}^{k-1}\chi(x)^j$
+for a character of exact order $k$, with zeroth power identically one.
+Expand the product. Every nonconstant term has at least one root
+multiplicity strictly between zero and $k$, and at most $t_*$
+distinct roots. The Weil bound \cite{Weil} gives the indicated
+error after division by $k$ to the tuple length. Both class counts
+are $O(q/S^{1+\eps/3})$ since $t_*=O(Y_0)=o(S^{\eps/6})$.
+
+If a prime permits no classes, there is no compatible integer.
+Otherwise, whenever a positive fraction of primes of size $S^a$ permit
+$O(q/S^{1+\delta})$ classes with a fixed $\delta>0$, we have
+$\sum_q(\log q)/\nu_q\gg S^{1+\delta}$, whereas $\log(2N)\sim S$.
+Lemma~\ref{lem:Gallagher} therefore bounds the number of compatible $u$
+by $S^{O(1)}$, as claimed.
+
+Two exceptional sets follow immediately.
+\begin{enumerate}
+\item The number of $u$ with at least $t_1$ admissible cofactors passing
+level 1 is at most $S^{O(1)}Q^{t_1}$.
+\item There are at most
+$S^{O(1)}Q^{t_*}/(Q^{\gamma_0}/2)^{t_*}$ integers $u$ with
+at least $Q^{\gamma_0}$ admissible cofactors. Each such $u$
+supplies at least $(Q^{\gamma_0}/2)^{t_*}$ admissible tuples
+of length $t_*$.
+\end{enumerate}
+In each case the logarithm of the bound divided by $\Lambda\log Q$
+is at most $1/2+O(\eps)+o(1)$. We prove the same estimate for $u$
+supporting at least $Q^{\gamma_1}$ admissible cofactors passing
+level 0. These smaller primes do not give a sufficiently strong
+uniform Weil estimate for a fixed short tuple. We instead bound the
+number of tuples for which the residue count is too large.
+
+\subsection{Irregular tuples at the smaller primes}
+
+For an ordered tuple $\mathbf h=(h_1,\ldots,h_t)$ and
+$q\in\mathcal R_0^*$ put
+\[
+       \nu_q(\mathbf h)=\#\{x\in\F_q^\times:
+                    h_i x-1\in(\F_q^\times)^4\text{ for all }i\}.
+\]
+Call the tuple regular if at least half the $q$ have
+$\nu_q(\mathbf h)\le q/S^{1+\eps}$. For regular tuples the preceding
+larger sieve argument gives $S^{O(1)}$ compatible $u$ for which the
+whole tuple passes level 0. We can add one to the class count to allow
+$u=0\bmod q$ since $q/S^{1+\eps}\to\infty$.
+
+Let $I\subseteq\{1,\ldots,Q\}^t$ denote all irregular tuples,
+repetitions allowed. We claim
+\begin{equation}\label{eq:irregular}
+     |I|\le Q^{t-(\omega_0+o(1))\Lambda},\qquad
+     \omega_0=\frac{(1/2+\eps/2)(a_0/2-\eps)}{2a_0}
+                    =\tfrac18+O(\eps).
+\end{equation}
+
+First sample the $h_i$ independently and uniformly modulo one $q$.
+Take
+\[
+                  r=\floor{\frac{(a_0/2-\eps)Y_0}{\log4}}.
+\]
+For any $r$ distinct nonzero residues $x_1,\ldots,x_r$, the probability
+that $h x_j-1$ is a nonzero fourth power for all of them is at most
+\[
+                4^{-r}+O(r/\sqrt q)
+                     \le 4^{-r}(1+O(rS^{-\eps})).
+\]
+This is the same Weil calculation, now summing in $h$ with the
+distinct $x_j$ fixed. Write $(z)_r=z(z-1)\cdots(z-r+1)$. Independence
+over the tuple coordinates gives
+\[
+              \mathbb E\big[(\nu_q(\mathbf h))_r\big]
+                      \le q^r4^{-rt}(1+o(1)).
+\]
+As $q/S^{1+\eps}\gg S^{1/3}$ and $r=O(Y_0)$, the falling factorial
+above this threshold is at least $(1-o(1))(q/S^{1+\eps})^r$.
+Markov's inequality yields
+\begin{align}
+ \Pr(\nu_q(\mathbf h)>q/S^{1+\eps})
+     &\le(1+o(1))(S^{1+\eps}/4^t)^r \notag\\
+     &\le\exp\big(-(1/2+\eps/2+o(1))rY_0\big).                 \label{eq:localir}
+\end{align}
+
+Set $Z_0=S^{a_0}$ and $k=\floor{\log Q/\log(2Z_0)}$.
+Since $k=o(|\mathcal R_0^*|)$, every irregular tuple violates the
+threshold for some $k$-subset of $\mathcal R_0^*$. We take a union over all such subsets,
+so the choice may depend on the tuple. For a fixed subset,
+the bound \eqref{eq:localir} multiplies over the primes by the Chinese
+remainder theorem when the tuple is uniform modulo their product.
+The product is at most $Q$, so lifting to $\{1,\ldots,Q\}^t$ costs a
+factor at most $2^t$. There are at most $(2Z_0)^k\le Q$ subsets.
+Consequently
+\[
+          |I|\le Q^t 2^t Q
+              \exp\big(-(1/2+\eps/2+o(1))krY_0\big).
+\]
+Since $krY_0/(\Lambda\log Q)\to(a_0/2-\eps)/(2a_0)$, this proves
+\eqref{eq:irregular}.
+
+\subsection{Four projections}
+
+Let $H_u$ be the set of admissible cofactors passing level 0.
+Consider $u$ with $|H_u|\ge Q^{\gamma_1}$. Divide the coordinates
+of a $t_*$-tuple into four consecutive blocks of equal length.
+Omitting any block leaves a $t$-tuple.
+
+If at least a fraction $1/8$ of the ordered distinct $t$-tuples
+from $H_u$ are regular, the count for regular tuples bounds the
+number of such $u$ by
+\[
+                  8 S^{O(1)} Q^t/(Q^{\gamma_1}/2)^t .
+\]
+Its logarithm divided by $\Lambda\log Q$ is at most
+$(1-\gamma_1)\tfrac34(1+\eps)+o(1)=1/2+O(\eps)+o(1)$.
+
+For every other such $u$ choose an ordered distinct $t_*$-tuple
+uniformly from $H_u$. Each of its four projections is uniform on
+the ordered distinct $t$-tuples. By a union bound, at least half
+the full tuples have all four projections irregular. Among all
+possible full tuples there are at most $|I|^{4/3}$ with this
+property by the discrete Loomis--Whitney inequality on the four
+blocks. Indeed, choose uniformly from this set if it is nonempty.
+Expand the entropies of the four projections by the chain rule in
+block order. Each block appears three times, conditioned each time
+on a subset of its predecessors in full block order. Since conditioning
+decreases entropy, the sum of the projected entropies is at least
+three times the full entropy. Each projected entropy is at most
+$\log|I|$, proving the bound.
+
+Using the full-tuple quadratic estimate, the number of $u$ in this
+second case is at most
+\[
+                  2 S^{O(1)} |I|^{4/3}/(Q^{\gamma_1}/2)^{t_*}.
+\]
+By \eqref{eq:irregular} its logarithm divided by $\Lambda\log Q$
+is at most
+\[
+                 (1-\gamma_1)(1+\eps)-\tfrac43\omega_0+o(1)
+                         =1/2+O(\eps)+o(1).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin}]
+Outside the union of the three exceptional sets of $u$ just counted,
+fewer than $t_1$ admissible cofactors pass level 1. Their normalized
+contribution is $o(1)$ by the proof of Theorem~\ref{thm:individual}
+at $\mathcal X_m^+(n)$, since
+$t_1=O(Y_0)$, $n/\ph(n)\ll Y_0$ and $\log p\sim S$. Even a multiplicity bound $nH S^{-2+o(1)}$
+would suffice.
+Fewer than $Q^{\gamma_0}$ admissible cofactors fail level 0, and
+fewer than $Q^{\gamma_1}$ pass level 0 but fail level 1. In both groups
+\eqref{eq:betafour} gives $o(1)$ after normalization because
+$\beta_{a_j}>\gamma_j+\eps$ and the remaining factors cost
+$S^{O_D(1)}$ by \eqref{eq:localcount}. This covers all the primes
+left at the beginning of Section~\ref{sec:quartic}.
+
+Each exceptional $u$ accounts for at most $\tau_0(T)$ possible
+orders $n$ in the dyadic interval. As $\Lambda\log Q\sim c_0 S/\log2$,
+the exponent for fixed even $m$ is at most
+$\lambda/(4m\log2)+O_D(\eps)+o(1)$. Take $\eps$ sufficiently small,
+then take the finite union over even $m\le D$. The largest limiting
+power is $\lambda/(8\log2)=1/(56e^2\log2)$. The sets being counted
+were defined by integer congruences and bounds independent of the base.
+\end{proof}
+
+\axis{A limitation}
+The larger sieve does not place a pointwise bound on the number of
+qualifying cofactors at a single exceptional order. This is precisely
+where Theorem~\ref{thm:thin} differs from the all-order implication in
+Theorem~\ref{thm:conditional}. Neither proof asserts a matching example
+for the numerical exponent of the exceptional set.
+
+\section{Letting the least power degree grow}\label{sec:growing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}]
+The point is to use the scale $z=s/m$ for constructing auxiliaries,
+but the full $s$ for counting orders. Choose
+$\sigma<\sigma'<\sigma_*$ and $2<\nu'<\nu_*$ with
+$(1-\sigma')\nu'>2$. In the conditional assertion make the last
+quantity greater than $\nu$ as well. First work directly with a
+base of degree $m\le s^{\sigma'}$ all of whose powers generate
+the same field $M$, using $s=\log n$, $Y=\log s$ and $V=\log z$.
+Here $V\asymp Y$. Put $X=\mathcal X_m^+(n)$ and $Q=X/n$.
+
+\axis{Dependence on the degree}
+Use Lemma~\ref{lem:actions}. The torsion factor in the surviving
+relation $\beta=\zeta\alpha^{\pm1}$ lies in $M$, since
+$\Q(\beta^t)=M$ and $[\Q(\beta):\Q]=m$. Thus we may take
+$T=|\mu(M)|$ for both signs. In any field of degree $O(m)$
+the number of roots of unity is $O(m\log(2m))$ by
+$\ph(w)\ll m$, $w\ll m^2$ and the totient bound.
+We may count all possible $T$ at polynomial cost in $s$.
+In particular $p=uh\pm1$, $u=n/\gcd(n,T)$, with $h\le (T+1)Q$.
+The positive sign gives normalized weight
+$O(\exp(-c z/V^5))$ by Section~\ref{sec:positive}.
+Indeed the expansion is uniform for $0<r_m\le\lambda/2$,
+$k\log((\log p)/k)\ll (z/V)(\log m+\log V)=o(s)$,
+and all polynomial costs are absorbed by the margin
+in \eqref{eq:margin}. Odd $m$ has no negative sign.
+
+We give the degree costs for the negative sign explicitly.
+For every fixed $\kappa>1$, use $Z=Q^\kappa$ in
+Lemma~\ref{lem:box} and take $k=\floor{2V/\kappa}$.
+Here $\sqrt{sY}=o(\log Q)$, and the logarithm of the index of the
+residue subgroup is at most $\log Q+O(Y)$.
+This gives at least $Q^{\kappa-1-o(1)}$ classes, more than
+enough after a loss of $1+\log_2 m$ dimensions.
+Write $L_0=2\kappa\log Q/f$. In \eqref{eq:one} the degrees
+of $J,J'$ are at most $8m$. The prefactor \eqref{eq:prefactor}
+costs $m^2s^{o(1)}$ apart from $(\log B)/s+k+1$.
+The torsion order in \eqref{eq:group} and the multiplier $T$
+in \eqref{eq:extraction} each cost $ms^{o(1)}$.
+The split at $j=3s$ in \eqref{eq:cancel} is unchanged.
+Consequently
+\[
+ a_\fp\le nH\,m^4s^{o(1)} L_0^{-1}
+          \left((1+o(1))\,7e\frac{m\kappa k\log Q}{s}\right)^k
+       \le nH\,m^5s^{-1+o(1)} z^{-2/\kappa}.
+\]
+As $\kappa$ can be arbitrarily close to one, at each rational
+prime $p\le X$ the normalized weight is at most
+$m^7s^{-2+o(1)}$ by \eqref{eq:localcount}. This includes the
+positive sign and the discarded ideals.
+
+\axis{Small nonresidues}
+The negative sign with $b(p)\le z^{\nu'}$ has normalized mass
+$O(\exp(-c z/V))$ for some $c>0$.
+Here are the changes to Sections~\ref{sec:small} and~\ref{sec:oneorder}.
+In Lemma~\ref{lem:small} use $z,V$ for the scales $s,Y$ in
+the radicands and split primes. The auxiliary height is at most
+$L(a+\epsilon')V+O(1)$ for an arbitrarily small fixed $\epsilon'>0$,
+and we take $k=\floor{\lambda z/(L(a+\epsilon')V)}$.
+The local denominator is still $2\log p\sim2s$.
+Thus the same saving holds with $\lambda z/V$ in place of
+$\lambda s/(mY)$, as $Y=o(z/V)$ absorbs polynomial costs.
+For the progression moment use just primes $q\equiv1\bmod4$
+in $[z^a/2,z^a]$, so the reciprocity signs are all positive.
+The prime number theorem in this fixed progression suffices.
+For $a\ge3/2$ we have $z^a\gg s^{1+\xi}$ for a fixed $\xi>0$,
+so excluding divisors of $u$ leaves $\gg z^a/V$ primes.
+With $Q_0=\ceil{(T+1)Q}$ take
+$l=\floor{\log Q_0/((2a-1)V)}$. The two bounds are now
+$Q_0(O(lV/z^a))^l$ and $O(z^{al}lV)$, giving the same
+$\beta(a)$. Since $\log Q_0\sim\lambda z/(2V)$,
+the partition of Proposition~\ref{prop:pointwise} works unchanged.
+Under the stated hypothesis on $b(p)$ this handles every prime,
+since $\log p\sim s$ and $\nu<(1-\sigma')\nu'$.
+
+\axis{Counting the remaining orders}
+Use $S=\log N$ and choose $2<a<(1-\sigma')\nu'$.
+For all remaining primes in the dyadic interval we have
+$b(p)>2S^a$. Use just the primes $q\equiv1\bmod4$ in
+$[S^a,2S^a]$, numbering $\gg S^a/\log S$. For these
+$(p/q)=(q/p)=1$ by reciprocity, regardless of $p\bmod4$.
+For fixed $m$ the cofactors are bounded by a common $Q_*$ with
+\[
+          \log Q_*=(1+o(1))\,\frac{\lambda S}{2m\log(S/m)}.
+\]
+Put $\epsilon'=(\log S)^{-1/2}$, so $2+2\epsilon'<a$
+for large $S$.
+An ordered tuple of $\ceil{(1+\epsilon')\log_2 S}$ distinct such
+cofactors determines at most $S^{O(1)}$ possible $u$ by the
+quadratic calculation of Section~\ref{sec:many}. Indeed the log cost
+of collisions is $O(S\log S)$, and the number of allowed classes
+at each remaining prime is $O(q/S^{1+\epsilon'})$ since
+$S^{1+\epsilon'}\log S=o(S^{a/2})$. Hence the sum in the larger
+sieve dominates $\log(2N)$ by a factor $\gg S^{\epsilon'}\to\infty$.
+Each $u$ gives only $S^{O(1)}$ possible $n$.
+Counting all tuples gives \eqref{eq:varcount}, since $\epsilon'$
+tends to zero and $\log S=o(S/m)$. For every other $n$ the few
+remaining primes have total normalized weight
+$m^7s^{-2+o(1)}$ by the individual bound.
+For any fixed even $m$, in particular $m=2$, one can instead
+use the stronger count of Theorem~\ref{thm:thin}. Its proof gives
+the same $s^{-2+o(1)}$ bound for the remaining normalized mass,
+since the only term without exponential decay involves $O(Y)$ primes.
+For $m\ge4$ the exponent in \eqref{eq:varcount} is largest at four
+since $m\log(S/m)$ is increasing in this range. Its limiting value
+there is $\lambda/(8\log2)$. Summing over $O(S^{\sigma'})$
+possible degrees preserves the stated common exponent.
+
+\axis{Descent and the count of preimages}
+Return to $x=v$ and $s=\log v$, with $m\le s^\sigma$.
+In \eqref{eq:tail} take $B=s/(mY^6)$. Its contribution is smaller
+than any fixed inverse power of $s$. On $J\le e^B$ we have
+$L\ge v e^{-2B}$, $m\le(\log L)^{\sigma'}$ and
+$\mathcal X_m(v)\le \mathcal X_m^+(L)$, since
+$B+\log w=o(z/V^5)$. For $L>2m^4(\mathcal X_m(v)+1)$
+only the discarded and nonprimitive terms occur.
+In \eqref{eq:transfer} the loss $mw\le m^2s^{o(1)}$ gives the
+single-prime bound and still leaves $m^9s^{-2+o(1)}=o(1)$
+for the whole small-prime weight outside the exceptional set.
+
+For an intervening $L$ put $b=\gcd(a,L)$ as in the proof of
+Theorem~\ref{thm:lift}, now with $a=v/\gcd(v,w)$. Then
+\[
+      v=\gcd(v,w)\,J\,\frac{L}{L/b},\qquad
+      L/b\le wJ L/v\le\exp(O(s/(mY))).
+\]
+The three integer factors $\gcd(v,w),J,L/b$ therefore cost
+only $\exp(o(s/m))$ possibilities at fixed $L,m$. This detail
+keeps the error in \eqref{eq:varcount} uniform even when the
+ordinary divisor bound is too expensive. Dyadic covering costs
+$O(s)$ intervals with $\log L\sim s$. In
+Corollary~\ref{cor:original} the additional number of possible
+$g$ is also $\exp(o(s/m))$. The comparison in its proof applies
+since $V_m\asymp Y$. For the direct assertion with
+$d\le(\log n)^\sigma$ we can keep the full fourth coefficient
+even at $n$. Indeed $\log g\le\log d=O(Y)$, so
+$\log(n/L)\le\log g+B+\log w=o(z/V^5)$ whenever $L<n$.
+Thus $\mathcal X_m(n)\le\mathcal X_m^+(L)$ as well. In the count
+of preimages use $2m^4(\mathcal X_m(n)+1)$ as upper limit for $L$,
+which leaves $L/v\le\exp(O(s/(mY)))$ unchanged. Use an intermediate
+exponent between $\sigma$ and $\sigma'$ when passing from $n$ to $v$.
+The complementary weight follows from \eqref{eq:Z} and
+Lemma~\ref{lem:twistmass}.
+\end{proof}
+
+\subsection{Coincidences with prime divisors of the order}
+
+\begin{proof}[Proof of Corollary~\ref{cor:common}]
+Take $N\le n\le2N$, $v\ge T=T(N)\to\infty$ and $Y_N=\log\log N$.
+It suffices to treat $1/(56e^2\log2)<\eta<1$. For $m\le D$ take $\sigma=\sigma_*/2$, as eventually
+$D\le(\log T)^\sigma$. Apply Theorem~\ref{thm:growing} on fixed
+dyadic blocks. The multiples of exceptional $v\ge T$ number
+\[
+       \ll N\sum_{2^j\ge T/2} (2^j)^{\eta-1}
+                        \ll NT^{\eta-1}.
+\]
+Otherwise $Z_n(\alpha;p\le \mathcal X_m(v))=o(1)$ by that
+proof. By Lemma~\ref{lem:twistmass} only the loss at $p\mid n$
+above the cutoff remains.
+
+For $B\ge3$ remove orders with $\gcd(n,p\pm1)\ge B$ for some
+prime $p\mid n$ and either sign. This costs at most
+\begin{equation}\label{eq:coincidences}
+  2N\sum_{B\le r\le 2N}\frac1r
+         \sum_{\substack{p\le2N\\p\equiv\pm1\bmod r}}\frac1p
+           \ll N Y_N\sum_{r\ge B}\frac1{r\ph(r)}
+           \ll N Y_N/B .
+\end{equation}
+Indeed $pr\mid n$. Primes up to $2r$ cost $O(1/r)$ in the inner
+sum. On $(2^ir,2^{i+1}r]$, $i\ge1$, Brun--Titchmarsh
+\cite[Theorem 2, p.~121]{MV} gives $O(1/(i\ph(r)))$.
+Finally $\sum_{r\le t} r/\ph(r)\ll t$ by
+$r/\ph(r)=\sum_{j\mid r}\mu(j)^2/\ph(j)$ and $\ph(j)\ge\sqrt{j/2}$.
+
+In \eqref{eq:transfer} take $s=\log v$, $Y=\log s$. As before,
+$\log J>s/(mY^6)$ contributes $o(1)$. Otherwise
+$L\ge v^{1-o(1)}$ and $m\le\sqrt{\log L}$, so nonprimitive
+terms and the discard in Lemma~\ref{lem:actions} cost $o(1)$
+even with the factor $mw$. All powers of $\theta$ generate $M$,
+so the multiplier $w=|\mu(M)|$ gives $L/\gcd(L,w)\mid p\pm1$
+for each remaining prime. Since $a/J\mid L$ and $a\mid v$,
+\[
+              r=\frac{a/J}{\gcd(a/J,w)}\ge\frac{v}{w^2J}
+\]
+divides both $n$ and $p\pm1$. Thus $p\mid n$ forces $r<B$,
+so $J>v/(w^2B)$.
+
+For $v\ge n^\vartheta$, take $T=N^\vartheta$ and $B=T^{1-\eta/2}$.
+Since $w^2J\le v^{o(1)}$, we have $r\ge B$ for all retained $J$.
+The two counts suffice as $NY_N/B=o(NT^{\eta-1})$.
+
+Take $c=2/5$ in the growing range and $c=0$ for $m\le D$.
+Then $w^2,mw\ll(\log v)^c$ by $2\sigma_*<2/5$ and
+$w\ll m\log(2m)$. For all $v\mid n$ in $[U,2U)$ the remaining
+normalized loss at $p\mid n$ is bounded by
+\[
+       C(\log U)^c\sum_{\substack{j\mid n\\
+                              j>U/(CB(\log U)^c)}}\frac1{\ph(j)} .
+\]
+Here $C$ may depend on $D$ when $c=0$. We have $Z_L(\theta)\ll1$ by
+Lemma~\ref{lem:mass} including its nonprimitive estimate,
+$J\mid n$ and $\Pr(J=j)\le1/\ph(j)$ by Lemma~\ref{lem:loss}.
+Each $j$ divides at most $2N/j$ orders, so the mean is
+$\ll B(\log U)^{2c}/U$ by \eqref{eq:coincidences}.
+The sum over dyadic $U\ge T/2$ bounds the maximum over admissible
+$v\mid n$ and has mean $\ll B(\log T)^{2c}/T$.
+
+Choose $T=Y_N\log Y_N$ in the growing range and
+$T=Y_N\inf_{n\ge N}G(n)$ in bounded degree. Then
+$Y_N(\log T)^{2c}=o(T)$, so we can take $Y_N=o(B)$ with
+$B(\log T)^{2c}=o(T)$. The average of the majorant tends to zero
+and \eqref{eq:coincidences} removes $o(N)$ integers.
+Discarding a further $o(N)$ integers at the square root of the
+average makes the estimate uniform. Taking dyadic $N$ proves
+the density-one assertion.
+\end{proof}
+
+\section{A maximal estimate over multiples}\label{sec:maximal}
+
+We deduce Theorem~\ref{thm:mean} from Sections~\ref{sec:descent}--\ref{sec:reduction}
+and the single-base mean bound of Pineda Montoya.
+
+\subsection{A single generator}\label{sec:generator}
+
+On $(M^\times\cap\mathcal D_\beta)\cup\mu(M)$ the relation
+$\alpha^i=\beta^j$ defines a homomorphism $\alpha\mapsto j/i$
+into $\Q$, allowing $j=0$. It is well defined since $\beta$ is
+nontorsion, with kernel $\mu(M)$. Some power of $\beta$ lies in $M$,
+so the image is nonzero. It is discrete since
+$h(\alpha)=|j/i|h(\beta)\ge1/(4m^4)$ off the kernel. Take $b$ mapping
+to its least positive element. The group is generated by $b$ and $\mu(M)$.
+
+For each $\alpha$ counted in the theorem the element $\theta$
+of Lemma~\ref{lem:radical} belongs to this group.
+Absorb its torsion factor into $\xi$ there, so $\theta=b^r$
+for some $r\in\Z\setminus\{0\}$. Until the end of the proof of Theorem~\ref{thm:mean},
+suppress $\mathcal S=\{p:p\le X\}$ in $Z_l$. Let $A_v^+(X)$
+be the supremum defining $A_v(X)$ with the normalized weight
+replaced by $Z_n(\alpha;\mathcal S)$. Then
+$A_v(X)\le A_v^+(X)$. Crucially, $b$ is fixed before taking
+this supremum. Put
+\[
+                         F(u)=\sup_{c\ge1} Z_{cu}(b),
+\]
+where $c$ is integral. We have $F(u)\ll_m1$ by the elementary
+bound following \eqref{eq:tail}. For $r>0$,
+\[
+           \Phi_l(x^r)=
+              \prod_{\substack{c\mid r\\lc/\gcd(lc,r)=l}}\Phi_{lc}(x).
+\]
+Indeed the orders of the roots are exactly those on the right
+and all roots are simple. Comparing degrees and taking positive
+valuations at units, $Z_l(b^r)$ is a convex combination of the
+$Z_{lc}(b)$ with weights $\ph(lc)/(r\ph(l))$. For $r<0$ use
+$|r|$ by inversion, since $x^{\ph(l)}\Phi_l(1/x)=\pm\Phi_l(x)$.
+If $a=v/\gcd(v,w)$ with $w=|\mu(M)|$, a loss $J=j$ in
+\eqref{eq:transfer} forces $a/j\mid L$. Thus
+Lemma~\ref{lem:loss} gives the uniform majorant
+\begin{equation}\label{eq:convolution}
+                   A_v^+(X)\le mw\sum_{j\mid a}\frac{F(a/j)}{\ph(j)}.
+\end{equation}
+
+\subsection{Counting overlapping multiples}
+
+Put $D(u)=\sum_{d\mid u}d^{-1/8}$. We use
+\[
+  u/\ph(u)\ll D(u),\qquad
+  \sum_{u\le 2U}D(u)^r\ll_r U\qquad (r>0) .
+\]
+The first bound follows on expanding
+$u/\ph(u)=\sum_{d\mid u}\mu(d)^2/\ph(d)$ and using
+$\ph(d)\ge\sqrt{d/2}$. For the second, round $r$ up to an
+integer, expand the power and group the divisors by their least
+common multiple $l$. Their product is at least $l$, giving the
+convergent majorant $2U\sum_{l\ge1}\tau_0(l)^{\ceil{r}}/l^{1+1/8}$.
+
+We claim, for $X^{2/3}\le U\le X$, that
+\begin{equation}\label{eq:maxweight}
+        \sum_{U\le u\le2U}\frac{F(u)}{D(u)^2}
+                                  \ll_m X/\sqrt U .
+\end{equation}
+Bounded $U$ are trivial. At $l\ge U$ the nonprimitive part of
+$Z_l(b)$ is $O_m(\log(2l)/\ph(l))=O_m(U^{-3/4})$
+by the proof of Lemma~\ref{lem:mass}. This costs $O_m(U^{1/4})$
+in total, acceptable since $U\le X$.
+
+For the primitive part use dyadic ranges $C\le c<2C$, $C=2^i$,
+$i\ge0$. Within one range fix $l=cu$ and sum over the representations
+with $U\le u\le2U$. Write $B_H(u)=\#\{d\mid u:d\le H\}$.
+For the representations in this block we have
+\begin{equation}\label{eq:overlap}
+ \sum_{cu=l}\frac{\ph(c)\ph(u)}
+          {\ph(l)\tau_0(c)B_{2C}(u)}\le1 .
+\end{equation}
+Indeed, for \emph{each} representation the number $R_l$ of
+representations is at most $\tau_0(c)B_{2C}(u)$. Every alternative
+$c'\mid cu$ is a product of a divisor of $c$ and a divisor $d$ of
+$u$ with $d\le2C$. Also $\ph(c)\ph(u)\le\ph(l)$ by the prime-power
+formula. Thus each summand is at most $1/R_l$ when $R_l>0$.
+
+Now $\tau_0(c),c/\ph(c)\ll C^{1/8}$ and
+$B_{2C}(u)\le(2C)^{1/8}D(u)$. Consequently
+\[
+ \frac{\tau_0(c)B_{2C}(u)}{\ph(c)\ph(u)}
+    \ll \frac{C^{3/8}D(u)^2}{l},
+ \qquad
+ \sum_{cu=l}\frac{1}{D(u)^2\ph(l)}
+    \ll\frac{C^{3/8}}{CU},
+\]
+the latter by \eqref{eq:overlap} and $l\ge CU$.
+For the fixed base $b$ write $W_l^b$ for its primitive weight.
+Majorize the supremum over all $c$ by the sum over blocks
+of the supremum in each block, then by the sum over $c$ within
+that block. The contribution of one block to \eqref{eq:maxweight} is at most
+\[
+ \ll \frac{C^{3/8}}{CU}
+           \sum_{2\le l\le 4CU}\frac{W_l^b(p\le X)}{h(b)}
+ \ll_m \frac{C^{3/8}X\sqrt{CU}}{CU}
+       = C^{-1/8}X/\sqrt U .
+\]
+The second bound is \eqref{eq:singlemean}, applicable since
+$X\le U^{3/2}\le(4CU)^2$. Summation over $C$ proves
+\eqref{eq:maxweight}.
+
+Since $F\ll_m1$, H\"older's inequality gives
+\[
+ \sum_{U\le u\le2U} F(u)
+ \ll_m \left(\sum_{U\le u\le2U}F(u)/D(u)^2\right)^{3/4}
+            \left(\sum_{U\le u\le2U}D(u)^6\right)^{1/4}.
+\]
+Using the trivial bound below $X^{2/3}$, we therefore have for
+$1/2\le U\le X$
+\begin{equation}\label{eq:maxmean}
+ \sum_{U\le u\le2U}F(u)
+       \ll_m U\min\{1,(X/U^{3/2})^{3/4}\}.
+\end{equation}
+For $0<\rho<1$ and the same $U$ we also have
+\begin{equation}\label{eq:Fweighted}
+ \sum_{U\le u\le2U} D(u) F(u)^2
+           \ll_{m,\rho} U(X/U^{3/2})^\rho .
+\end{equation}
+Indeed $D F^2\ll_m (F/D^2)^\rho D^{1+2\rho}$, so use
+H\"older with the moment of order $(1+2\rho)/(1-\rho)$ and
+\eqref{eq:maxweight}, or the trivial estimate when $U<X^{2/3}$.
+
+\subsection{Summing over losses}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:mean}]
+Fix $h=\gcd(v,w)\mid w$, put $P=N/h$ and sum
+\eqref{eq:convolution}. For $j\le2P$ take $U=P/j$ in
+\eqref{eq:maxmean}. The contribution for this $h$ is at most
+\[
+    \ll_m P\sum_{j\le2P}\frac{1}{j\ph(j)}
+                  \min\{1,(j/J_0)^{9/8}\},
+              \qquad J_0=P/X^{2/3}.
+\]
+This is $O_m(X^{2/3})$ by dyadic summation on both sides of
+$J_0$, since $\sum_{j\le t}j/\ph(j)\ll t$ by the divisor expansion
+above. In detail, a block $B\le j<2B$ costs
+$O_m((P/B)\min\{1,(B/J_0)^{9/8}\})$. The strict inequality
+$9/8>1$ avoids a logarithmic loss.
+
+For the second bound, Cauchy--Schwarz in \eqref{eq:convolution}
+gives
+\[
+  A_v^+(X)^2\ll_m D(a)\sum_{j\mid a}
+                       \frac{j^{1/8}F(a/j)^2}{\ph(j)^2}.
+\]
+Writing $a=ju$, we have $D(a)\le D(j)D(u)$ since each divisor
+of $ju$ is a product of divisors of the two factors. Apply
+\eqref{eq:Fweighted} with $U=P/j$. The sum at fixed $h$ is
+\[
+       \ll_{m,\rho} P(X/P^{3/2})^\rho
+                    \sum_{j\ge1}\frac{D(j)j^{1/8-1+3\rho/2}}{\ph(j)^2}
+       \ll_{m,\rho} N(X/N^{3/2})^\rho .
+\]
+The summands are $O(j^{-11/8+o(1)})$ since $\rho<1$.
+There are only $O_m(1)$ choices of $h$.
+
+Now use dyadic $N$ and
+$X=\max\{2N,(2N)^{3/2}/\inf_{v\ge N}G(v)\}$.
+We have proved both bounds in \eqref{eq:meanfamily} even for
+$A_v^+(X)$. Its average is $o(1)$. In each dyadic block discard
+the orders with $A_v^+(X)$ exceeding the square root of that average,
+or none if it vanishes. This discards $o(N)$ orders in the block,
+hence a set of natural density zero. For $n/v\le v$, every prime
+divisor of $n$ is at most $2N$. Thus \eqref{eq:Z} and
+Lemma~\ref{lem:twistmass} give the claimed asymptotic above $X$.
+The desired lower cutoff follows by monotonicity and the total
+cyclotomic upper bound.
+
+For $\alpha=\xi\beta^j$ one has $k_\alpha\mid k_\beta$ by
+Lemma~\ref{lem:radical}. Thus $g=n/v$ ranges over divisors of
+the fixed integer $k_\beta$. Apply the reduced-order conclusion
+with $G(gv)/g^{3/2}$ for each such $g$, omitting the multiples
+by $g$ of the corresponding density-zero exceptional set.
+Their finite union has density zero, proving the final assertion.
+\end{proof}
+
+\subsection{Large prime divisors of the original order}
+
+For Corollary~\ref{cor:allroots} we must handle all $g$ at each $n$
+and the weight lost at large primes dividing $g$. Here $Z_l(b)$
+again counts all primes.
+
+\begin{lemma}\label{lem:largep}
+For the generator $b$ above put $B(p)=\sup_{l\ge1}Z_l(b;\{p\})$.
+For $T\ge2$ one has
+\[
+                       \sum_{p>T}\frac{B(p)}p\ll_m T^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Work on $Y<p\le2Y$ with $Y$ large. The sum of the contributions
+from $l\le Y^{2/3}$, without $1/p$, is $O_m(Y^{2/3})$
+since $Z_l(b)\ll_m1$ for each $l$. For larger $l$ the
+nonprimitive contribution is at most $O_m(l^{-3/4})$ at each
+prime by Lemma~\ref{lem:mass}, hence $O_m(Y^{1/2})$ on summing
+the supremum over the primes. For the primitive terms in a block
+$L<l\le2L$ with $L\ge Y^{2/3}$, majorize the supremum by the
+sum. By \eqref{eq:singlemean} and $\ph(l)\gg l^{7/8}$, the cost
+is at most
+\[
+   \frac{1}{L^{7/8}}\sum_{2\le l\le2L}
+                 \frac{W_l^b(p\le 2Y)}{h(b)}
+              \ll_m Y L^{-3/8}
+\]
+up to an absolute factor. The dyadic sum is $O_m(Y^{3/4})$.
+Divide by $Y$ and sum over dyadic $Y\ge T$. Bounded $Y$ cost
+$O_m(1)$ by $Z_l(b)\ll_m1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:allroots}]
+By \eqref{eq:transfer} and the convex combination for powers,
+\[
+            Z_n(\alpha;\{p\})\le mw B(p)
+        \quad(\alpha\in\mathcal D_\beta,\ n\ge2).
+\]
+In a block $N\le n\le2N$ put
+$T=\inf_{n\ge N}H_0(n)$ and $G_*=\inf_{n\ge N}G(n)$.
+Both tend to infinity. By Lemma~\ref{lem:largep},
+\begin{equation}\label{eq:primesremoved}
+    \sum_{N\le n\le2N}\ \sum_{\substack{p\mid n\\p>T}} B(p)
+                    \ll_m N T^{-1/4}=o(N).
+\end{equation}
+For each $g\le2N/T$ put $U=N/g$ and
+\[
+                 X_g=\max\left\{2U,\,
+           \frac{(2U)^{3/2}}{G_*(1+\log g)^{1+\epsilon}}\right\}.
+\]
+Since $2U\ge T$, this covers the desired cutoff and all primes
+up to $T$. Choose $1/(1+\epsilon)<\rho<1$. The second moment
+for the full positive valuations gives
+\begin{align*}
+ \sum_{g\le2N/T}\ \sum_{U\le v\le2U} A_v^+(X_g)^2
+ &\ll_{m,\rho}
+    \sum_{g\le2N/T} \frac{N}{g}
+       \left((g/N)^{\rho/2}
+        +G_*^{-\rho}(1+\log g)^{-(1+\epsilon)\rho}\right)\\
+ &\ll_{m,\rho,\epsilon}N(T^{-\rho/2}+G_*^{-\rho})=o(N).
+\end{align*}
+This counts every admissible $n=gv$, hence bounds the sum over $n$
+of the squared maxima over $g$, taking empty maxima as zero.
+Let $\epsilon_N$ be this double sum
+plus the left side of \eqref{eq:primesremoved}, all divided by $N$.
+Discard orders where the maximum exceeds
+$\epsilon_N^{1/4}$ or the inner sum in \eqref{eq:primesremoved}
+exceeds $\epsilon_N^{1/2}$, at most $2N\epsilon_N^{1/2}=o(N)$
+orders. Since $v\ge T$, the total is $1+o(1)$ by
+Lemma~\ref{lem:twistmass}. The $o(1)$ loss covers the requested
+cutoff and all primes dividing $n$. All remaining positive
+valuations are primitive, which proves the assertion.
+\end{proof}
+
+\section{Simple ideals under a number-field radical bound}\label{sec:abc}
+
+Only the two results in this section require the following
+number-field $abc$ inequality. They do not use \eqref{eq:nr}.
+We assume the third conjunct of the project 13 statement
+\cite{Fields}, also given as \cite[Hypothesis 10.2]{PMsimple}.
+It quantifies over \emph{all} number fields. Even for a rational
+base the auxiliary roots of unity can have unbounded degree,
+so a rational $abc$ inequality alone does not supply this input.
+
+For a number field $F$ of degree $f$ and $x\in F\setminus\{0,1\}$ put
+\[
+ R_F(x)=\frac1f\sum_{\substack{\fq\ {\rm finite}\\
+          v_\fq(x)\ne0\ {\rm or}\ v_\fq(1-x)\ne0}}\log\N\fq,
+ \qquad T_2(y)=2^{2^y}.
+\]
+Assume, for every such $F,x$ and every integer $t\ge0$, that
+\begin{equation}\label{eq:abc}
+ h(x)\le\left(1+\frac1{t+1}\right)R_F(x)
+ +T_2(2^{16}(t+2))\left(
+ \frac{\log|\Delta_F|}{f}+(1+\log f)^{2^{2^{13}(t+2)}}\right).
+\end{equation}
+In \cite{Fields} the logarithmic height counts complex places twice
+before division by $f$, and the multiplicative valuation of a unit
+is one. Replacing $x-1$ by $1-x$ leaves the support unchanged.
+The published statement file specifies the target. The separate
+verification record concerns its proof, which we have not replayed.
+We keep \eqref{eq:abc} as an explicit hypothesis.
+
+Let $\mathcal T_\alpha$ consist of the pairs $(\epsilon,t)$ for which
+some conjugate of $\alpha$ equals $\zeta\alpha^\epsilon$ with
+$\epsilon=\pm1$ and $\zeta$ of order $t$. Define
+\begin{align*}
+ \mathcal A_n&=\left\{a\in(\Z/n\Z)^\times:
+  \left(\epsilon,\frac{n}{\gcd(n,a-\epsilon)}\right)\in\mathcal T_\alpha
+                 \text{ for some }\epsilon=\pm1\right\},\\
+ R_n^*&=\#\mathcal A_n,\qquad P_n^*=\frac{\ph(n)^2 H}{R_n^*}.
+\end{align*}
+For each pair there are at most $\ph(t)$ classes, and none unless
+$t\mid n$. Indeed $a-\epsilon$ must have additive order $t$ modulo $n$.
+Moreover
+\[
+  1\le R_n^*\le\sum_{(\epsilon,t)\in\mathcal T_\alpha}\ph(t)\le d^2 .
+\]
+The class $1$ always occurs. For the last bound, Galois conjugation
+realizes every primitive $t$th root as $\beta'/(\alpha')^\epsilon$
+for an ordered pair of conjugates. Each ordered pair admits at most
+one sign, as $\alpha$ is nontorsion.
+
+\begin{proposition}[Conditional simple-ideal estimate]\label{prop:abc}
+Assume \eqref{eq:abc}. For each fixed $B>0$, uniformly for
+$d\le(\log n)^B$ and $0\le c\le1/4$, we have
+\[
+ W_n(p>cP_n^*,\ a_\fp=1)
+       \ge \big(1-4c-O_B(1/\log\log n)\big)\ph(n)H .
+\]
+In particular, for every positive $G(n)\to\infty$ the mass from simple
+ideals over $p>P_n^*/G(n)$ is $(1+o(1))\ph(n)H$.
+\end{proposition}
+
+For a rational base $R_n^*=1$, recovering the constant in
+\cite[Corollary 10.4]{PMsimple}, which bounds the ideal norm in general
+fields. For $\alpha=\sqrt2$ and odd $n$ the pair $(1,2)$ contributes
+no class, so again $R_n^*=1$.
+
+\begin{proof}
+We use the case of \cite[Theorem 10.3]{PMsimple} in which the
+prescribed root has order one. Its degree condition $d\le n\exp(-\sqrt{\log n})$
+holds here. We include the argument in this range, where complete
+inclusion--exclusion suffices. Put $s=\log n$, $Y=\log s$,
+\[
+ r=\prod_{\substack{q\mid n\\q\le\sqrt s\\q\ \mathrm{prime}}}q,
+ \qquad k=n/r,\qquad F=K(\zeta_r),\qquad
+ P=\prod_{\substack{q\mid k\\q\nmid r\\q\ \mathrm{prime}}}q.
+\]
+Then $\log r=O(\sqrt s)$ and $\sum_{\ell\mid P}1/\ell=\prod_{q\mid P,\ q\ {\rm prime}}(1+1/q)=O(1)$.
+For the latter use Mertens' theorem between $\sqrt s$ and $s$,
+then $\omega(n)/s=O(1)$ above $s$.
+
+Fix a primitive $r$th root $\zeta$. For $\ell\mid P$ there is a
+unique $\zeta_\ell'\in\mu_r$ with $(\zeta_\ell')^\ell=\zeta$.
+Set $x_\ell=\alpha^{k/\ell}/\zeta_\ell'$ and $H_\ell=kh(\alpha)/\ell$.
+Let $C_\ell$ be the sum of $(\log\N\fq)/f$ over $\fq\nmid n$
+in $F$ with $v_\fq(1-x_\ell)=1$. The total positive finite weight
+with multiplicity is at most $H_\ell+\log 2$, while its distinct
+support has weight at least $R_F(x_\ell)-2H$ since the nonunit
+places of $\alpha$ cost at most $2H$. Subtracting the total from
+twice the distinct weight and removing primes over $n$ gives
+\[
+ 2R_F(x_\ell)-4H-H_\ell-\log 2-\log n\le C_\ell\le H_\ell+\log 2 .
+\]
+
+Take $t=\floor{Y/(2^{18}\log2)}$ in \eqref{eq:abc}. The additive
+term is $n^{o(1)}H$ uniformly. Indeed $f\le dr=\exp(O(\sqrt s))$,
+$\log T_2(2^{16}(t+2))=O(s^{1/4})$ and
+$2^{2^{13}(t+2)}\log(1+\log f)=O(s^{1/32}Y)$.
+For the discriminant, if $A$ is the positive leading coefficient
+of the primitive minimal polynomial of $\alpha$, then $A\alpha$
+is integral and $\log A\le dH$. Some integer $1\le j\le f^2+1$
+makes $A\alpha+j\zeta_r$ a generator of $F$, since each pair of
+embeddings rules out at most one $j$. Its conjugates have modulus
+at most $\exp(2dH)+f^2+1$. The discriminant of its power basis
+therefore gives $\log|\Delta_F|\ll f^2(dH+\log(2f))$.
+Use $H^{-1}\le4d^4$ from \cite[Lemma 4.2]{BGH} to absorb the height-independent terms.
+Consequently
+\[
+                C_\ell=H_\ell+O(H_\ell/Y)+O(n^{o(1)}H).
+\]
+
+Inside the contacts counted by $C_1$, imposing
+$\alpha^{n/q}\equiv1\bmod\fq$ for every prime $q\mid\ell$ is
+equivalent to the contact counted by $C_\ell$. Indeed these
+congruences give $\alpha^{n/\ell}\equiv1$ and the unique root
+above $\zeta$ then identifies $\alpha^{k/\ell}$ modulo $\fq$.
+Raising to $\ell$ preserves valuation at a contact since $\fq\nmid n$.
+The order of $\alpha^k$ already forces the full prime powers of $n$
+at primes dividing $r$. Inclusion--exclusion therefore gives the
+simple weight of exact order $n$ on this branch as
+\[
+ \sum_{\ell\mid P}\mu(\ell)C_\ell
+  = kH\prod_{q\mid P,\ q\ {\rm prime}}(1-1/q)
+     +O(kH/Y)+O(n^{o(1)}H)
+  =\frac{\ph(n)}{\ph(r)}H(1+O(1/Y)).
+\]
+Here $\tau_0(P)=n^{o(1)}$ and the product is bounded away from
+zero. The extension $F/K$ is unramified outside $r$ by the
+discriminant of $X^r-1$. Each prime of order $n$ in $F$ selects
+exactly one branch, and $v_\fq(\alpha^n-1)$ equals the contact
+valuation there. Summing over $\zeta$ and using local degrees
+gives $W_n(a_\fp=1)=(1+O(1/Y))\ph(n)H$.
+
+\axis{Frobenius in growing degree}
+We need the two actions of Lemma~\ref{lem:actions} up to a discard
+of weight $o(\ph(n)H/Y)$. For $d\le s^B$ we adapt
+\cite[Lemmas A.3--A.8]{PM}. Keep the notation $\fw,\sigma$ from
+Lemma~\ref{lem:actions}. For a fixed nonzero relation value $x$ in
+a subfield $F'$ of the normal closure containing $K$, contract $\fw$
+to $F'$. The ramification factor cancels in
+$v_\fw(x)\ge v_\fw(\alpha^n-1)$. Distinct $\fp$ give distinct
+contractions, so their total weight is at most $[F':\Q]h(x)/d$.
+Taking $F'=\Q(\alpha,\beta)$ for each moving inertia conjugate
+$\beta$ bounds the ramified discard by $d^{O(1)}H$.
+
+The residue count of Lemma~\ref{lem:actions} now gives at most
+$n^{\beta_0+o(1)}$ possibilities for $r_0=p\bmod n$, where
+$\beta_0=B/(B+3/4)$. Indeed $g_q\le s^B$. For $q^a/g_q\le s^{3/4}$
+the same triple count gives $s^{3/4+o(1)}$ prime powers, each
+$\le s^{B+3/4}$, contributing $o(s)$ to the logarithm.
+Otherwise $\log g_q\le\beta_0\log(q^a)$.
+
+Fix an integer $h>1+4B/3$. For each $r_0$ choose a nonzero
+integer vector $(c_i)_{0\le i<h}$ with $|c_i|\le\ceil{n^{1/h}}$
+and $\sum c_i r_0^i\equiv0\bmod n$ by pigeonholing.
+If the first $h$ iterates $\sigma^i\alpha$ are independent modulo
+torsion, $x=\prod_i(\sigma^i\alpha)^{c_i}-1$ is nonzero.
+It vanishes to at least the required order by lifting as in
+Lemma~\ref{lem:actions} and has height $O_h(n^{1/h}H+\log2)$.
+There are at most $d^h$ tuples per residue, each generating a field
+of degree at most $d^h$. Contraction bounds this discard by
+$n^{\beta_0+1/h+o(1)}H=o(\ph(n)H/Y)$.
+
+Otherwise the first dependence shows that the rational span of
+the orbit modulo torsion has dimension less than $h$. The finite-order
+action on this span is killed by $C=\lcm\{j:\ph(j)<h\}$, by factoring
+its characteristic polynomial into cyclotomic factors. Hence
+$\sigma^C\alpha/\alpha$ has torsion order $t\le2d^4$. The congruence
+$n\mid t(r_0^C-1)$ permits at most
+$\sum_{t\le2d^4}2t C^{\omega(n)}=n^{o(1)}$ residues, by first reducing
+modulo $n/\gcd(n,t)$. The two-variable argument of
+Lemma~\ref{lem:actions}, with contraction to $\Q(\alpha,\sigma\alpha)$,
+now gives $\sigma\alpha=\zeta\alpha^\epsilon$ outside a further
+discard of weight $n^{1/2+o(1)}H$.
+
+\axis{Counting rational primes}
+For each retained ideal let $t=\ord(\zeta)$. Then
+$n\mid t(p-\epsilon)$, so $p\ge n/(2d^4)-1>t$ for large $n$.
+Reduction therefore preserves the order of $\zeta$. Since
+$\bar\zeta=\bar\alpha^{p-\epsilon}$, we get
+$t=n/\gcd(n,p-\epsilon)$ and $p\bmod n\in\mathcal A_n$.
+
+Put $X=\max(c,1/Y)P_n^*$. We have $\log X\ge2s-O_B(Y)$ by
+$R_n^*\le d^2$, $H^{-1}\le4d^4$ and $n/\ph(n)\ll Y$.
+By \eqref{eq:localcount} simple ideals over $p$ cost at most $\log p$.
+For each $a\in\mathcal A_n$, Brun--Titchmarsh \cite[Theorem 2]{MV}
+gives
+\[
+ \sum_{\substack{p\le X\\p\equiv a\bmod n}}\log p
+ \le \frac{2X\log X}{\ph(n)\log(X/n)}
+ \le (4+O_B(Y/s))\,X/\ph(n).
+\]
+The ratio $\log X/\log(X/n)$ decreases with $X$, so the estimate
+is uniform even for unbounded $H$. Summing over the classes costs at most
+$(4c+O_B(1/Y))\ph(n)H$. Subtract this and the discard from the
+simple weight. For the matching upper bound use
+\[
+ W_n(\PP_n)\le h(\Phi_n(\alpha))
+ \le \ph(n)H+2^{\omega(n)}\log(\pi n)
+\]
+by \cite[Proposition 8.1(1)]{BGH}. This avoids any requirement
+$n\ge2^{d+1}$. Taking $c=1/G(n)$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Conditional descent of simple ideals]\label{cor:abcunbounded}
+Assume \eqref{eq:abc}. Fix $D$ and $G(v)\to\infty$.
+For $m\le D$ and arbitrary $d$, put
+\[
+            X=\frac{\ph(v)^2 k_\alpha H}{(\log v)^{G(v)}} .
+\]
+Then $W_n(p\le X)=o(\ph(n)H)$ uniformly as $v\to\infty$.
+Without any restriction on the prime divisors of $n$ we also have
+\[
+                W_n(a_\fp>1)\ll_D \frac{\ph(n)H}{\log\log v}.
+\]
+If all prime divisors of $n$ are at most $X$, then
+$W_n(p>X,\ a_\fp=1)=(1+o(1))\ph(n)H$.
+\end{corollary}
+\begin{proof}
+Write $s=\log v$ and $g_0=\min(G(v),\sqrt{s})$. In
+\eqref{eq:transfer} discard $J>s^{g_0/4}$ at cost
+$O_D(e^{-g_0/4})$ by \eqref{eq:tail}. Otherwise $L\ge v^{1-o(1)}$.
+Since $a/J\mid L$, we have $\ph(L)\ge\ph(v)/(wJ)$.
+Also $h(\theta)=wk_\alpha H$. Thus $X/(\ph(L)^2 h(\theta))
+\le wJ^2s^{-G(v)}\le ws^{-G(v)/2}$. In Proposition~\ref{prop:abc}
+at order $L$ take $c=X R_L^*/(\ph(L)^2h(\theta))=o(1)$, since
+$R_L^*\le D^2$. By Lemma~\ref{lem:mass} the total normalized
+weight, including nonprimitive terms, is $1+o(1)$. Thus the weight
+below $X$ is $o(1)$ uniformly, and \eqref{eq:transfer} gives the
+first assertion.
+
+For the second assertion we restrict all sums in \eqref{eq:transfer}
+to places over a specified set of prime ideals of $M$. This is valid
+prime by prime in $M$, since all the fields in the norm comparisons
+contain $M$. Write $t=\ord(\xi)$ and $k=k_\alpha$. Mark each prime
+$\fq$ of $M$ above $p\nmid n$ where $\theta$ is a unit and either
+$p\mid wt$ or $v_\fq(\theta^l-1)>1$ for $l=\ord_\fq(\theta)$.
+
+Every nonsimple primitive $\fp$ lies above a marked prime. To see
+this, suppose $\fq$ below $\fp$ is unmarked. Here $\theta$ is a
+unit since $\alpha^{kw}=\xi\theta$. Write $k=p^j e$ with $p\nmid e$
+and put $b=\alpha^{p^j}$. Its residue order is $n$ since $p\nmid n$. The field
+$\Q(b)=M(\xi,b)$ is unramified here over $M$. Indeed $M\subseteq\Q(b)$
+and $\xi=b^{ew}/\theta$. The polynomials $X^t-1$ and
+$X^{ew}-\xi\theta$ have unit discriminants since $p\nmid ewt$.
+In $\Q(b)$ we have
+\[
+                    (b^n)^{ewtl}=(\theta^l)^{nt}.
+\]
+Both outer exponents are prime to $p$. Factoring the differences
+from one shows that $b^n-1$ has valuation one. If $j=0$ we are done.
+Otherwise $(1+U)^{p^j}-b^n$ is Eisenstein at this prime. Its root
+$\alpha^n-1$ generates a totally ramified local extension of degree
+$p^j$ and is a uniformizer there. Since $[K:\Q(b)]\le p^j$, it
+remains a uniformizer at $\fp$.
+
+Apply the restricted comparison with $B=(\log v)/2$ in \eqref{eq:tail}.
+Outside the tail $L\ge\sqrt v/w$. A marked prime with $p\mid w$
+cannot have order $L$ for large $v$, since then $L\le p^m-1$ would
+be bounded. If $p\mid t$, then $p\nmid a$ as $a\mid n$, so every
+possible $L$ is divisible by $p$, also impossible for a residue order
+at $p$. Thus the marked part of $Z_L(\theta)$ contains no simple
+primitive term. By Proposition~\ref{prop:abc} at $c=0$ and
+Lemma~\ref{lem:mass}, including its nonprimitive estimate, this part
+is $O_D(1/\log\log L)$. The tail costs $O_D(e^{-s/(2Y)})$ with $Y=\log s$,
+proving the second assertion. For the last use \eqref{eq:Z} and
+Lemma~\ref{lem:twistmass}, then subtract the nonsimple weight.
+The example following Corollary~\ref{cor:original} explains why the
+condition on prime divisors matters.
+\end{proof}
+
+\appendix
+\section{An involution above a given prime}\label{sec:witness}
+
+We prove Lemma~\ref{lem:field}. The sparse positive semidefinite family
+and the small-norm nonresidue are due to Brox
+\cite[Sections 3--4 and Appendix A.2--A.3]{Brox}, following Cogentic
+\cite[Part I, Section 5]{Cogentic}. For existence at a prime it suffices
+to average over a full period. This avoids the short character sum
+estimate used for the algorithmic result. We also omit the ramified rows
+at a cost small enough for this application.
+
+\subsection{The target and the family of fields}
+For the rest of this appendix let $p$ be a large odd prime and put
+\[
+   X=\log p,\qquad L=\sqrt{X\log X}.
+\]
+We will find a field $E$ equal to $\Q$, a real quadratic field or a
+totally real biquadratic field, a degree-one unramified prime of $E$
+above $p$, and a nonzero $\beta\in\OO_E$ with
+\begin{equation}\label{eq:normwitness}
+    \log(2|\Delta_E|)+\log|\N_{E/\Q}\beta|\ll L
+\end{equation}
+whose reduction there is a quadratic nonresidue. This suffices. At that
+prime $T^2-\beta$ has separable irreducible reduction, so
+$F=E(\sqrt\beta)$ has the required unramified quadratic completion.
+The nonidentity involution over $E$ induces Frobenius. The relative
+discriminant divides $(4\beta)$, hence
+\[
+        |\Delta_F|\le|\Delta_E|^2 4^{[E:\Q]}|\N_{E/\Q}\beta| .
+\]
+This uses the norm in \eqref{eq:normwitness}. Even a unit of large
+archimedean height is allowed.
+
+Choose
+\[
+  K_0=\ceil{e^{4L}},\qquad
+  u_0=\floor{\sqrt{X/\log X}},\qquad Y_0=p^{4/u_0}.
+\]
+Take $K_0$ distinct odd primes $q_i$ in $[e^{5L}/2,e^{5L}]$, possible
+by the prime number theorem. Consider
+\[
+    E_{ij}=\Q(\sqrt{q_iq_j})\quad(i\ne j),\qquad
+    E_{ijk}=E_{ij}E_{ik}\quad(i,j,k\text{ distinct}).
+\]
+The latter fields have degree four and contain $E_{jk}$. Include
+$\Q$ in the family. Every absolute field discriminant is at most
+$M_0=\exp(100L)$ for large $p$. For example, the order generated by
+$\sqrt{q_iq_j},\sqrt{q_iq_k}$ has discriminant
+$256(q_iq_j)^2(q_iq_k)^2$. Put $Z_0=M_0^3Y_0^2<p$.
+
+If any $q_i$ is a nonresidue, take $E=\Q$. Otherwise $p$ splits
+completely in the compositum of the $\Q(\sqrt{q_i})$, since it is
+unramified and its Frobenius is trivial on every generator. Choose a
+prime over $p$ there, giving compatible reductions
+$\pi_E:\OO_E\to\F_p$ on all fields of the family. Write $\chi$ for
+the quadratic character modulo $p$, extended by zero. Suppose for a
+contradiction that in every field $E$ in the family,
+\begin{equation}\label{eq:trivial}
+  \chi(\pi_E\beta)=1\qquad
+     \big(0\ne\beta\in\OO_E,\ |\N_{E/\Q}\beta|\le Z_0\big).
+\end{equation}
+This includes every unit.
+
+\subsection{Compatible characters on ideals}
+
+For each ideal class $C$ in $E$ choose an integral ideal $\fb_C$ in the
+inverse class, of norm at most $M_0$ by the Minkowski bound, taking
+$\fb_1=(1)$. For each nonzero integral ideal $\fa$ define
+\[
+      \psi_E(\fa)=\chi(\pi_E\gamma),\qquad
+      (\gamma)=\fb_{[\fa]}\fa.
+\]
+This is independent of the generator by \eqref{eq:trivial}. On a
+principal ideal the value is the character of its generator. On any
+ideal of norm at most $Z_0/M_0$ it is one.
+
+For ideals $\fa,\fa'$ of classes $C,C'$ choose an integral ideal
+$\fc$ in class $CC'$ of norm at most $M_0$. Both $\fb_C\fb_{C'}\fc$
+and $\fb_{CC'}\fc$ are principal with norms at most $M_0^3$, so their
+generators have character one. Applying the principal character to
+\[
+  (\fb_C\fa)(\fb_{C'}\fa')(\fb_{CC'}\fc)
+    =(\fb_{CC'}\fa\fa')(\fb_C\fb_{C'}\fc)
+\]
+proves complete multiplicativity, even when one value is zero.
+Also if $E'$ is one of the three quadratic subfields of $E_{ijk}=E$,
+then
+\begin{equation}\label{eq:compatible}
+                  \psi_E(\fa\OO_E)=\psi_{E'}(\fa) .
+\end{equation}
+Indeed, the norm of the extension of $\fb_{[\fa]}$ from $E'$ is at
+most $M_0^2$, so its character in $E$ is one. Apply multiplicativity and
+compatibility of reductions to a generator of $\fb_{[\fa]}\fa$.
+
+\subsection{Positivity on pairs}
+
+For $i\ne j$ let
+\[
+       B_{ij}(n)=\sum_{\substack{0\ne\fa\subseteq\OO_{E_{ij}}\\
+                                  \N\fa=n}}\psi_{E_{ij}}(\fa).
+\]
+These are symmetric in $i,j$, multiplicative on coprime arguments and
+bounded in absolute value by $\tau_0(n)$. For odd $n$ with $p\nmid n$
+restrict the indices to $I(n)=\{i:q_i\nmid n\}$. On these indices the
+diagonal can be filled so the matrix is positive semidefinite with
+diagonal at most $\tau_0(n)$.
+
+To prove this consider an odd prime power $r^a\Vert n$ and put
+$\sigma_i=(q_i/r)$ on $I(n)$. The prime $r$ splits in $E_{ij}$ precisely
+when $\sigma_i=\sigma_j$. First suppose $\chi(r)=1$. In the split case
+the two primes above $r$ have the same sign $\epsilon_{ij}$ under
+$\psi_{E_{ij}}$, since their product is $(r)$. Within either sign class
+of $\sigma_i$, these signs have the form $\epsilon_{ij}=t_it_j$.
+In fact for three distinct indices in that class, $r$ splits completely
+in $E_{ijk}$. Take the primes of the three quadratic fields lying under
+a single prime $\fl$ of $E_{ijk}$ above $r$. The product of their
+extensions is $(r)\fl^2$, since each other prime occurs once and $\fl$
+occurs three times. Equation \eqref{eq:compatible} gives
+$\epsilon_{ij}\epsilon_{ik}\epsilon_{jk}=1$. Choosing signs relative
+to one reference index gives the assertion, also for classes of size
+at most two.
+
+If $\chi(r)=1$ and $a$ is odd the prime-power matrix thus has entries
+$(a+1)t_it_j$ within the two classes and zero between classes. It is
+positive semidefinite. If $a$ is even, its entries are $a+1$ within
+each class and $1$ between classes, giving the matrix
+$(1+a/2)\one\one^\top+(a/2)\sigma\sigma^\top$. These formulas follow
+by summing the $a+1$ ideals in the split case or the single ideal for
+even $a$ in the inert case.
+
+If $\chi(r)=-1$, the split signs are opposite. For odd $a$ the matrix is
+zero. For $a=2b$ the split sum is $1$ and the inert contribution is
+$(-1)^b$. This gives $\one\one^\top$ or $\sigma\sigma^\top$. In every
+case use these expressions also on the diagonal, bounded by $a+1$.
+Entrywise multiplication over the prime powers proves the assertion by
+the Schur product theorem. For $n=1$ use the all-ones matrix.
+
+Consequently for every $(n,2p)=1$,
+\begin{equation}\label{eq:offdiag}
+   \sum_{i\ne j} B_{ij}(n)
+        \ge -K_0(1+2\omega(n))\tau_0(n).
+\end{equation}
+Indeed the diagonal costs at most $K_0\tau_0(n)$, and at most
+$2K_0\omega(n)$ ordered pairs have a deleted index.
+
+There is extra mass for $n$ a product of $u_0$ distinct primes in
+$[Y_0/2,Y_0]$. These primes avoid $2,p$ and the seed list, since
+$\log Y_0=(4+o(1))L$. By \eqref{eq:trivial}, $\chi(r)=1$ for each,
+and every split sign is $+1$ by the bound on small ideals. Its full
+matrix has entries $1+\sigma_i\sigma_j$. Expanding the entrywise
+product gives the all-ones matrix plus a positive semidefinite matrix.
+Thus \eqref{eq:offdiag} improves by adding $K_0^2$ to the right for
+each such $n$. All these products are at most $p^4$, and by the prime
+number theorem their number is at least
+\[
+    \left(\frac{cY_0}{u_0\log Y_0}\right)^{u_0}\ge p^4e^{-2L}
+\]
+for an absolute $c>0$, since $u_0\log Y_0=4X$ and
+$u_0\log(4X/c)=(1+o(1))L$. Summing \eqref{eq:offdiag} and using
+$\sum_{n\le x}\tau_0(n)\le x(1+\log x)$ gives
+\begin{equation}\label{eq:forced}
+ \max_{i\ne j}\sum_{\substack{n\le p^4\\(n,2p)=1}}B_{ij}(n)
+       \ge p^4e^{-2L}-O(p^4 X^2/K_0)\ge \tfrac12p^4e^{-2L}.
+\end{equation}
+
+\subsection{Cancellation over a full period}
+
+Let $E=E_{ij}$ be one of the real quadratic fields, $D_E=|\Delta_E|$,
+and $\psi=\psi_E$. We show uniformly for $1\le x\le p^4$ that
+\begin{equation}\label{eq:period}
+        \left|\sum_{\N\fa\le x}\psi(\fa)\right|
+          \ll (p\sqrt x+p^2)\exp(O(L)).
+\end{equation}
+The class number $h_E$ and regulator $R_E$ satisfy
+$h_E(1+R_E)\le\exp(O(L))$. Indeed the analytic class number formula
+gives $h_E R_E\ll\sqrt{D_E}\log(2D_E)$, using the elementary bound on
+the Dirichlet $L$-value at one obtained by truncation at the conductor
+and partial summation. The regulator has an absolute positive lower
+bound, for instance by the degree-two height bound on a fundamental
+unit.
+
+Fix a class $C$, put $\fb=\fb_C$ and $B=\N\fb$. Ideals in that class
+of norm at most $x$ correspond to elements $\gamma\in\fb$ with
+$0<|\N_{E/\Q}\gamma|\le Bx$ modulo multiplication by units. The summand
+is $\chi(\pi_E\gamma)$. Choose the two real embeddings $\sigma_1,\sigma_2$
+and a unit generator modulo signs whose first embedding exceeds one.
+Exactly one representative satisfies
+\[
+     \sigma_1\gamma>0,\qquad
+        0\le\log|\sigma_1\gamma/\sigma_2\gamma|<2R_E .
+\]
+Divide the latter interval into half-open pieces $[t,t+\delta)$ with
+$0<\delta\le1$, using $O(1+R_E)$ pieces. On each piece use coordinates
+\[
+        w=(e^{-t/2}\sigma_1\gamma,\ e^{t/2}\sigma_2\gamma).
+\]
+The lattice image of $\fb$ has covolume $\sqrt{D_E}B$.
+Its shortest length is at least $\sqrt B$, since
+$|\N_{E/\Q}\gamma|/B$ is a positive integer for nonzero
+$\gamma\in\fb$. The region satisfies
+\[
+     w_1>0,\qquad e^{-\delta}w_1<|w_2|\le w_1,\qquad
+                         0<|w_1w_2|\le Bx .
+\]
+Its boundary consists of a bounded number of segments and monotone
+hyperbola arcs with total length $O(\sqrt{Bx})$, uniformly in $t$.
+
+Minkowski's theorem gives a nonzero lattice vector $h$ coming from
+$\beta\in\fb$, of length $\ll D_E^{1/4}\sqrt B$. In particular
+$|\N_{E/\Q}\beta|\ll\sqrt{D_E}B<p$ for large $p$, so $\pi_E\beta\ne0$.
+The sum of $\chi(\pi_E(\gamma+j\beta))$ for $0\le j<p$ vanishes for
+every $\gamma$. Comparing the original sum with a translate of its
+region by $jh$ costs at most the number of lattice points in a boundary
+strip of width $p|h|$. Packing disjoint disks of radius $\sqrt B/3$
+around those points bounds this by
+\[
+  \ll\frac{\sqrt{Bx}(p|h|+\sqrt B)+(p|h|+\sqrt B)^2}{B}
+       \ll D_E^{1/4}p\sqrt x+D_E^{1/2}p^2 .
+\]
+For the area bound cover the boundary arcs by consecutive disks of
+radius comparable to the enlarged strip width. Averaging the $p$
+translated sums, which vanish in aggregate, bounds the original sum by
+the same quantity. Summing over pieces and classes gives
+\eqref{eq:period}.
+
+To impose $(n,2p)=1$ in the norm sum, use inclusion-exclusion over the
+at most four prime ideals above $2$ and $p$. Complete multiplicativity
+gives at most sixteen unrestricted sums with smaller cutoffs and
+coefficients of absolute value at most one. Thus the left side of
+\eqref{eq:forced} is $O(p^3\exp(O(L)))$, impossible since $L=o(\log p)$.
+This proves Lemma~\ref{lem:field}.
+\hfill$\square$
+
+
+\section{The single-base mean estimate}\label{sec:minor}
+
+For completeness we prove the part of Pineda Montoya's
+\cite[Theorem 1.4 and Section 9]{PM} used in
+Section~\ref{sec:maximal}, following the interpolation argument
+there and in \cite{Jaswal}. For $\alpha$ of degree $d$, $M\ge2$
+and $2\le X\le M^2$ we need
+\begin{equation}\label{eq:singlemean}
+             \sum_{2\le n\le M} W_n(p\le X)\ll_d HX\sqrt M .
+\end{equation}
+Each ideal occurs at most once. Write $n_\fp$ for its residue
+order and $a_\fp=v_\fp(\alpha^{n_\fp}-1)$.
+In the normal closure $E$ choose a prime $\fw$ above each $\fp$
+and a Frobenius lift with image $\beta$ of $\alpha$. The lifting
+observation of Lemma~\ref{lem:actions} gives
+$v_\fw(\alpha^p-\beta)\ge a_\fp$ also at ramified primes.
+The difference is nonzero by heights. Applying the height bound
+to it and to $\alpha^{n_\fp}-1$, using
+$\N\fp\ge n_\fp+1$ and $H^{-1}\ll_d1$, gives
+\[
+ a_\fp/H\ll_d \min\{p/\log(2p),\,M/\log(2M)\}
+                        \qquad(2\le n_\fp\le M).
+\]
+
+Fix a conjugate $\beta$, an integer $Y\ge2$ and a real $u\ge1$.
+We claim that over the chosen ideals with this conjugate,
+$Y<p\le2Y$ and $a_\fp\ge uH$,
+\begin{equation}\label{eq:dist}
+                \sum\log\N\fp\ll_d Y\sqrt{\log(4Y)/u}.
+\end{equation}
+For a nonempty set $u\ll_d Y/\log(4Y)$. Bounded $Y$ thus cost
+a bounded constant. For large $Y$ put
+\[
+ S=\ceil{uH},\quad B=\ceil{\sqrt{u\log(4Y)}},\quad
+ C=\ceil{2S(2Y-B+1)/B},\quad R=BC .
+\]
+Then $2\le B\le Y/8$, $0\le4SY-R<2SB$.
+Take the $4SY$ by $R$ matrix with entries
+\[
+ (\alpha^x b_x)^i [Z^j](x+Z)^h,\quad
+ -2Y\le x<2Y,\quad 0\le j<S,\quad 0\le i<B,\quad 0\le h<C,
+\]
+where $b_x=\beta$ for negative $x$ and $1$ otherwise.
+Rows are indexed by $(x,j)$.
+
+A column dependence gives polynomials $P_i$ of degree below $C$,
+not all zero, with $(T-x)^S\mid\sum_i(\alpha^x b_x)^i P_i(T)$
+at every $x$. On the $r$ nonzero columns of polynomials form
+\[
+               \Psi(T)=\det\big(\alpha^{i\nu}P_i(T+\nu)\big)_
+                   {0\le\nu<r,\ i:\,P_i\ne0}.
+\]
+Its leading coefficient is a nonzero Vandermonde determinant
+times the leading coefficients. For each $x$ with $b_x$ constant
+on the $r$ consecutive sites starting there, replace one column
+by the sum of all columns weighted by $(\alpha^x b_x)^i$.
+This scales $\Psi$ by a nonzero constant, and every entry of the
+new column is divisible by $(T-x)^S$. Hence
+$2S(2Y-r+1)\le\deg\Psi\le B(C-1)<2S(2Y-B+1)$, impossible.
+Fix a nonzero maximal minor $\Delta$. Its expansion gives
+\[
+ h(\Delta)\le R\big(\log R+C\log(4Y)+(4Y+1)BH\big).
+\]
+Indeed integral coefficients in each product are bounded by
+$(4Y)^{CR}$, the exponents of $\alpha$ have absolute value at most
+$2YBR$, and those of $\beta$ lie in $[0,BR]$. Use both $\alpha$
+and its reciprocal at the places of $E$.
+
+Write $U_{x,j}$ for the rows. For each selected prime make the changes
+\[
+ U_{x,j}\longleftarrow U_{x,j}-
+ \sum_{\ell=j}^{S-1}\binom{\ell}{j}p^{\ell-j}U_{x-p,\ell}
+                    \qquad(0\le x<p,\ 0\le j<S).
+\]
+The resulting row is divisible by $\fw^{S-j}$ by Taylor
+translation and $\alpha^p\equiv\beta\bmod\fw^S$.
+These operations are invertible over the local ring since their
+source rows are unchanged. Every maximal minor of the new matrix
+has valuation at least $pS(S+1)/2-S(4SY-R)\ge YS^2/4$.
+By multilinearity this holds for the original minor as well,
+even when the row set of that minor omits some source rows.
+
+The primes $\fw$ are distinct and $\N\fw\ge\N\fp$. Consequently
+\[
+ \sum\log\N\fp\ll_d\frac{h(\Delta)}{YS^2}
+ \ll \frac{\log(4SY)}S+\frac{Y\log(4Y)}B+\frac{YB}u
+ \ll Y\sqrt{\log(4Y)/u}.
+\]
+This proves \eqref{eq:dist}. Sum over the conjugates and integrate
+the tail in $u$ up to $O_d(M/\log(2M))$. The range $0\le u<1$
+costs $O_d(Y)$ by the elementary prime sum. Since $Y<X\le M^2$,
+the resulting weight on this block is $O_d(HY\sqrt M)$.
+Sum over dyadic $Y<X$ and use the individual height bound at
+$p=2$ to get \eqref{eq:singlemean}.
+\hfill$\square$
+
+\medskip
+\axis{Verification}
+The accompanying Lean proofs
+cover selected finite identities and inequalities. The asymptotic
+arguments and number-field proofs are informal. This preprint has
+not been refereed.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Ankeny}
+N.\ C. Ankeny,
+\href{https://doi.org/10.2307/1969420}{The least quadratic non residue},
+\emph{Ann. of Math.} (2) \textbf{55} (1952), 65--72.
+
+\bibitem{Artin}
+L. Alp\"oge, an anonymous collaborator and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/ArtinGeneralizedRiemannHypothesis.lean}{Regularized Artin GRH},
+project 14, further statement extracted by A. Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html\#ArtinGeneralizedRiemannHypothesis}{verification record}, 16 December 2026.
+
+\bibitem{Fields}
+L. Alp\"oge, an anonymous collaborator and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/AbcInequalityFields.lean}{Number-field $abc$ inequalities},
+project 13, revision 91ea0fd, third conjunct of \texttt{AbcInequalityFields.Statement},
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/13-abc-number-fields/index.html}{verification record for the separate proof}, December 2026.
+
+\bibitem{BGH}
+Y. Bilu, S. Gun and H. Hong,
+\href{https://arxiv.org/abs/2108.09857v5}{Uniform explicit Stewart's theorem
+on prime factors of linear recurrences},
+\emph{Acta Arith.} \textbf{206} (2022), 223--243.
+Numbering follows arXiv:2108.09857v5.
+
+\bibitem{Brox}
+J. Brox,
+\href{https://github.com/JoseBrox/Factoring_after_Google/blob/main/papers/quadratic_nonresidues.pdf}{Deterministic quadratic nonresidue construction},
+\emph{Factoring after Google}, version 0.1.0, 25 November 2026, CC BY 4.0.
+
+\bibitem{Cogentic}
+Cogentic,
+\href{https://github.com/google-research/google-research/blob/master/cogentic_research_papers/deterministic_factoring_l34/paper.pdf}{Unconditional deterministic subexponential integer factoring and
+quadratic nonresidue construction}, Google Research, 2026, CC BY 4.0.
+
+\bibitem{FL}
+K. Ford and F. Luca,
+\href{https://math.colgate.edu/~integers/a7int2009/a7int2009.pdf}{The
+number of solutions of $\lambda(x)=n$},
+\emph{Integers} \textbf{11A} (2011), Article 9.
+
+\bibitem{Gallagher}
+P.\ X. Gallagher,
+\href{https://doi.org/10.4064/aa-18-1-77-81}{A larger sieve},
+\emph{Acta Arith.} \textbf{18} (1971), 77--81.
+
+\bibitem{HB}
+D.\ R. Heath-Brown,
+\href{https://doi.org/10.4064/aa-72-3-235-275}{A mean value estimate
+for real character sums},
+\emph{Acta Arith.} \textbf{72} (1995), 235--275.
+
+\bibitem{Jaswal}
+M. Jaswal,
+\href{https://hexagonmath.org/pdf/2612.00638v1}{The largest prime factor
+of $a^n-b^n$ exceeds $n^{3/2-\varepsilon}$ for almost all $n$},
+Hexagon 2612.00638v1, December 2026.
+
+\bibitem{LLS}
+Y. Lamzouri, X. Li and K. Soundararajan,
+\href{https://arxiv.org/abs/1309.3595}{Conditional bounds for the least
+quadratic non-residue and related problems},
+\emph{Math. Comp.} \textbf{84} (2015), 2391--2412.
+
+\bibitem{Mollin}
+R.\ A. Mollin,
+\href{https://www.routledge.com/Algebraic-Number-Theory/Mollin/p/book/9781032919829}{\emph{Algebraic Number Theory}},
+2nd ed., CRC Press, 2011, pp.\ 288--289.
+
+\bibitem{MV}
+H.\ L. Montgomery and R.\ C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+
+\bibitem{ERH}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{The extended Riemann hypothesis for Dedekind zeta functions},
+preprint, 11 December 2026. See also the
+\href{https://github.com/openai/math/blob/main/lean/docs/384.md}{formal statement guide}.
+
+\bibitem{PM}
+S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.01833v1}{Large rational primes
+below primitive divisors of algebraic powers},
+Hexagon 2612.01833v1, December 2026.
+
+\bibitem{PMbig}
+S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02055v1}{Large primitive prime factors of
+cyclotomic values and Stewart's 1977 conjecture},
+Hexagon 2612.02055v1, December 2026.
+
+\bibitem{PMsimple}
+S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02704v1}{Small multiplicities in
+homogeneous cyclotomic values},
+Hexagon 2612.02704v1, December 2026.
+
+\bibitem{Schinzel}
+A. Schinzel,
+\href{https://doi.org/10.4064/aa-32-3-245-274}{Abelian binomials,
+power residues and exponential congruences},
+\emph{Acta Arith.} \textbf{32} (1977), 245--274.
+
+\bibitem{Siegel}
+C.\ L. Siegel,
+\href{https://doi.org/10.4064/aa-1-1-83-86}{\"Uber die Classenzahl
+quadratischer Zahlk\"orper},
+\emph{Acta Arith.} \textbf{1} (1935), 83--86.
+
+\bibitem{Stark}
+H.\ M. Stark,
+\href{https://geodesic.mathdoc.fr/item/IM_1974__23_142257/}{Some
+effective cases of the Brauer--Siegel theorem},
+\emph{Invent. Math.} \textbf{23} (1974), 135--152.
+
+\bibitem{Stewart}
+C.\ L. Stewart,
+\href{https://doi.org/10.1007/s11511-013-0105-y}{On divisors of Lucas
+and Lehmer numbers},
+\emph{Acta Math.} \textbf{211} (2013), 291--314.
+The published Lemma 3.1 corresponds to Lemma 5 of
+\href{https://arxiv.org/abs/1008.1274}{arXiv:1008.1274}.
+
+\bibitem{TZ}
+J. Thorner and A. Zaman,
+\href{https://doi.org/10.2140/ant.2019.13.1039}{A unified and improved
+Chebotarev density theorem},
+\emph{Algebra Number Theory} \textbf{13} (2019), 1039--1068.
+
+\bibitem{Weil}
+A. Weil,
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/}{On some exponential sums},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 204--207.
+
+\bibitem{Yu}
+K. Yu,
+\href{https://doi.org/10.1007/s11511-013-0106-x}{$p$-adic logarithmic
+forms and a problem of Erd\H{o}s},
+\emph{Acta Math.} \textbf{211} (2013), 315--382.
+\end{thebibliography}
+\end{document}

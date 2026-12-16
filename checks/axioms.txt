@@ -1,0 +1,17 @@
+Lean 4.24.0 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+eeffd0f6e8b3dde2da8ffe3adc39bf33a38a20125eac87dccacac68838aa0508 Twist.lean
+'PrescribedOrder.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.fibre_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.twist_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.twist_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba02c6e75ac1bda0457e01b7fd61ce685df589f8d381b9eb5d709567eb6bf11e Powers.lean
+'PrescribedOrder.common_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.twisted_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.power_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.power_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+4bf68deff1ae1219bf071c3e046583ca7faafe0bb69d1fec05b022efdd6fd6be Overlap.lean
+'PrescribedOrder.representation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrescribedOrder.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+All eleven axiom reports checked.
