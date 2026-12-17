@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."
+title: "Verification files for Rational primes of prescribed order in varying number fields"
+authors:
+  - family-names: "Grenfell"
+    given-names: "Mack"
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "v1"
+date-released: "2026-12-16"
+commit: "36afac426fd96b25096f7ece026971cd732988ac"
+url: "https://github.com/macklpgr/prescribed-prime-orders/releases/tag/v1"
+preferred-citation:
+  type: generic
+  title: "Rational primes of prescribed order in varying number fields"
+  authors:
+    - family-names: "Grenfell"
+      given-names: "Mack"
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  date-published: "2026-12-16"
+  version: "v1"
+  url: "https://github.com/macklpgr/prescribed-prime-orders/releases/tag/v1"
+  notes: "Preprint, GitHub release v1. The text is primarily AI-generated. Names in the author fields indicate contributor credit only."

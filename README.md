@@ -1,8 +1,8 @@
 # Rational primes of prescribed order in varying number fields
 
-**Mack Grenfell** · 16 December 2026 · [Paper](paper/cyclic-primes.pdf) · [LaTeX source](paper/cyclic-primes.tex)
+**Mack Grenfell** · 16 December 2026 · [Paper](paper/cyclic-primes.pdf) · [LaTeX source](paper/cyclic-primes.tex) · [Citation](#citation)
 
-> **Primarily AI-generated, unrefereed preprint.** AI systems developed most of the mathematics and wrote the manuscript and code. The author reports human checks of the earlier version. The additions in this version have had AI checks only. The formal proofs cover specific finite steps.
+> **Primarily AI-generated, unrefereed preprint.** AI systems developed most of the mathematics and wrote the manuscript and code. Mack Grenfell reports human checks of the earlier version. The additions in this version have had AI checks only. The formal proofs cover specific finite steps.
 
 For a nonzero algebraic number $\alpha$ of infinite multiplicative order, consider the prime ideals where its residue order is $n$. Give each ideal weight equal to its multiplicity in $\alpha^n-1$ times its log norm, divided by the degree of $\alpha$. How much weight can lie over small **rational primes**?
 
@@ -73,3 +73,15 @@ The replay used the pinned checkout and cached objects. Two missing modules were
 * [Twist](lean/Twist.lean) proves Lemma 2.3, including the weighted bound.
 * [Powers](lean/Powers.lean) proves the common modulus in Corollary 12 **given** the divisibility from the Frobenius step. For (13.1) the formal argument assumes $\sum_{i\mid n}r\varphi(i)Z_i(b^r)=\sum_{d\mid nr}\varphi(d)Z_d(b)$ for positive $r$ and a majorant on multiples. The identity follows by factoring $(b^r)^n-1=b^{rn}-1$ at units.
 * [Overlap](lean/Overlap.lean) proves the finite inequality (13.3).
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Rational primes of prescribed order in varying number fields*. Preprint, 2026. [GitHub release v1](https://github.com/macklpgr/prescribed-prime-orders/releases/tag/v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[Source and checks at `36afac426fd9`](https://github.com/macklpgr/prescribed-prime-orders/tree/36afac426fd96b25096f7ece026971cd732988ac) · [Original release PDF](https://github.com/macklpgr/prescribed-prime-orders/releases/download/v1/prescribed-prime-orders.pdf)
+
+SHA-256 of the release PDF
+
+`67c3d93645b8d03ed243c4382a29ab3051df84ce21fdd5d9ef33e5584ca680dc`
