@@ -2,7 +2,9 @@
 
 **Mack Grenfell** · 16 December 2026 · [Paper](paper/cyclic-primes.pdf) · [LaTeX source](paper/cyclic-primes.tex) · [Citation](#citation)
 
-> **Primarily AI-generated, unrefereed preprint.** AI systems developed most of the mathematics and wrote the manuscript and code. Mack Grenfell reports human checks of the earlier version. The additions in this version have had AI checks only. The formal proofs cover specific finite steps.
+> **Review correction · 19 December 2026.** Mack Grenfell did not personally check the mathematical arguments in this or any earlier draft. The earlier README incorrectly reported human checks. The human checking reported on Hexagon for [2612.03431v1](https://hexagonmath.org/2612.03431v1) was entered in error.
+
+> **Primarily AI-generated, unrefereed preprint.** AI systems developed most of the mathematics and wrote the manuscript and code. The additions in this version have had AI checks only. The formal proofs cover specific finite steps.
 
 For a nonzero algebraic number $\alpha$ of infinite multiplicative order, consider the prime ideals where its residue order is $n$. Give each ideal weight equal to its multiplicity in $\alpha^n-1$ times its log norm, divided by the degree of $\alpha$. How much weight can lie over small **rational primes**?
 
